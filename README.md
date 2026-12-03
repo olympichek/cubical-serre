@@ -1,14 +1,14 @@
 # Cubical Serre
 
-This library proves Serre’s nonvanishing theorem for the 2-sphere in Cubical Agda. For each prime $p$, the attaching map of the top cell of $\mathbb{CP}^p$ gives a nonidentity class in $\pi_{2p}(S^2)$ via the Hopf fibration. [Read the highlighted proof](https://olympichek.github.io/cubical-serre/Serre.html) · [Literate source](src/Serre.lagda.md)
+This library proves Serre’s nonvanishing theorem for the 2-sphere in Cubical Agda. For each prime $p$, the attaching map of the top cell of $\mathbb{CP}^p$ gives a nonidentity class in $\pi_{2p}(S^2)$ via the Hopf fibration. [Documentation](https://olympichek.github.io/cubical-serre/)
 
-- `serreNonvanishing : SerreNonvanishing` proves that for every natural number $N$ there exists $k>N$ with a nonidentity class in $\pi_k(S^2)$.
-- `S²-not-truncated` deduces that $S^2$ has no finite h-level. Cubical numbers h-levels starting with contractible types at zero, propositions at one, and sets at two.
+- `serreNonvanishing` proves that for every natural number $N$ there exists $k>N$ with a nonidentity class in $\pi_k(S^2)$.
+- `S²-not-truncated` deduces that $S^2$ has no finite h-level.
 
 ## How the proof works
 
 1. Construct a map $g:\mathbb{CP}^{p-1}\to\Omega S^3$ whose restriction to the bottom sphere has nonzero degree modulo $p$. At each cell, a projective power map lets us cancel the attaching map while keeping that degree nonzero. [Induction over the projective cells](src/Stages.lagda.md)
-2. Show that $g$ cannot extend to $\mathbb{CP}^p$. An extension would pull a degree-two class with zero $p$th cup power back to a class with nonzero $p$th cup power. [Loop-space calculation](src/LoopCup.lagda.md) · [Projective-space calculation](src/ProjectiveCup.lagda.md)
+2. Show that $g$ cannot extend to $\mathbb{CP}^p$. An extension would pull a degree-two class with zero *p*th cup power back to a class with nonzero *p*th cup power. [Loop-space calculation](src/LoopCup.lagda.md) · [Projective-space calculation](src/ProjectiveCup.lagda.md)
 3. Restrict $g$ to the last attaching sphere $S^{2p-1}$. A nullhomotopy would give precisely the forbidden extension, so this restriction yields a nonidentity class in $\pi_{2p}(S^3)$. The Hopf fibration carries it to $\pi_{2p}(S^2)$. [The attaching class](src/Obstruction.lagda.md) · [Nonvanishing in prime-indexed degrees](src/PrimeClass.lagda.md)
 
 ## Typechecking and documentation
