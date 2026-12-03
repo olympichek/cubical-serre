@@ -11,4 +11,4 @@ python3 -m http.server --bind 127.0.0.1 --directory _build/html 8000
 
 The preview is available at `http://localhost:8000/`. To use an alternate Agda library registry, pass `--library-file PATH` to the build script.
 
-The GitHub Actions workflow checks the library and builds the site on pushes and pull requests. It includes a deployment job for successful builds on `main` when GitHub Pages is configured to use Actions.
+GitHub Actions checks the library and builds the site on pushes and pull requests. Successful builds on `main` publish the documentation to [GitHub Pages](https://olympichek.github.io/cubical-serre/).
