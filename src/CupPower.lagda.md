@@ -32,7 +32,7 @@ open PlusBis
 
 ```
 
-The $n$th cup power of a degree-two class belongs to $H^{2n}(X;R)$. In the successor step the cup product has degree $2n+2$. The path `cupDegree` identifies this index with $2(n+1)$ so that `cupPower` can return a class in the stated degree.
+The *n*th cup power of a degree-two class belongs to $H^{2n}(X;R)$. In the successor step the cup product has degree $2n+2$. The path `cupDegree` identifies this index with $2(n+1)$ so that `cupPower` can return a class in the stated degree.
 
 ```agda
 twice : ℕ → ℕ
@@ -110,9 +110,11 @@ private
 ```
 
 Suppose $xy=yx$ and $x^2=0$. Multiplying a term $wx$ by $y+x$ gives $wyx$. Consequently, when we multiply the expansion of $(y+x)^n$ by $y+x$, each existing mixed term acquires another $y$, and the pure term $y^n$ contributes one more $y^n x$. This proves
+
 $$
 (y+x)^{n+1}=y^{n+1}+(n+1)y^n x.
 $$
+
 If the exponent annihilates the unit, its mixed term vanishes by `multiple-scalar`.
 
 ```agda
@@ -147,7 +149,7 @@ If the exponent annihilates the unit, its mixed term vanishes by `multiple-scala
 
 ## Applying the calculation in cohomology
 
-The total cohomology ring $H^*(X;R)=\bigoplus_k H^k(X;R)$ puts all degrees in one ring, so the preceding calculation applies to its elements. The inclusion `hom` of a single degree sends a cup power to the ordinary power in this ring. Constant degree-zero classes carry the scalar $p\cdot 1_R$ to $p\cdot 1_{H^*}$. For two degree-two classes, the sign in graded commutativity is $(-1)^{2\cdot2}=1$.
+The total cohomology ring $H^{\ast}(X;R)=\bigoplus_k H^k(X;R)$ puts all degrees in one ring, so the preceding calculation applies to its elements. The inclusion `hom` of a single degree sends a cup power to the ordinary power in this ring. Constant degree-zero classes carry the scalar $p\cdot 1_R$ to $p\cdot 1_{H^{\ast}}$. For two degree-two classes, the sign in graded commutativity is $(-1)^{2\cdot2}=1$.
 
 ```agda
 module _ {ℓ ℓ'} {R : CommRing ℓ} {X : Type ℓ'} where
@@ -185,7 +187,7 @@ module _ {ℓ ℓ'} {R : CommRing ℓ} {X : Type ℓ'} where
 
 ```
 
-Take $x=f^*u$. Naturality identifies $x^2$ with $f^*(u^2)$, and $u^2$ belongs to the trivial group $H^4(S^2;R)$. We may therefore apply `translate` to the images of $y$ and $x$ in the total ring. Both powers lie in degree $2p$, whose inclusion in the direct sum is injective. This recovers the desired equality in $H^{2p}(X;R)$.
+Take $x=f^{\ast}u$. Naturality identifies $x^2$ with $f^{\ast}(u^2)$, and $u^2$ belongs to the trivial group $H^4(S^2;R)$. We may therefore apply `translate` to the images of $y$ and $x$ in the total ring. Both powers lie in degree $2p$, whose inclusion in the direct sum is injective. This recovers the desired equality in $H^{2p}(X;R)$.
 
 ```agda
 

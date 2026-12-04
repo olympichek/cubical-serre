@@ -32,14 +32,16 @@ SerreNonvanishing =
 ## Nonvanishing in degree $2p$
 
 Fix a prime $p$ and start with the suspension map $S^2\to\Omega S^3$. We seek a map $g:\mathbb{CP}^{p-1}\to\Omega S^3$ whose restriction to the bottom $S^2$ still has nonzero degree modulo $p$. At the step attaching the $2m$-cell, the projective power map $\psi_q$ acts by degree $q$ on the bottom sphere and by $q^m$ on the attaching sphere. Thus the pointwise product
+
 $$
 g^{q^m}\cdot(g\circ\psi_q)^{-1}
 $$
+
 is null on the attaching sphere and extends over the cell. Its bottom degree is the old degree multiplied by $q^m-q$. For $2\le m<p$, the polynomial $X^m-X$ has at most $m$ roots in $\mathbb F_p$, so we can choose $q$ with this factor nonzero. [Degrees of the power maps](JoinDegree.lagda.md) · [Extension over one cell](Extension.lagda.md) · [Induction through the stages](Stages.lagda.md)
 
 The next attaching map gives a composite $S^{2p-1}\to\mathbb{CP}^{p-1}\to\Omega S^3$. A nullhomotopy would extend $g$ to $h:\mathbb{CP}^p\to\Omega S^3$. Let $u\in H^2(\Omega S^3;\mathbb F_p)$ be the class used to measure the bottom degree. The restriction of $h^*u$ to the bottom sphere is nonzero. The Gysin sequence of the tautological circle bundle then gives $(h^*u)^p\ne0$. [The bottom coefficient](BottomClass.lagda.md) · [Cup powers on projective space](ProjectiveCup.lagda.md)
 
-On $\Omega S^3$, the $p$th power of $u$ vanishes. The transition between the two hemispheres of the based path fibration adds a class from $S^2$ to the loop class. That added class has square zero, and the remaining mixed term in the $p$th power has coefficient $p$. The powers therefore agree over the equator and glue to a positive-degree class on the contractible based path space. Naturality would give $(h^*u)^p=h^*(u^p)=0$, a contradiction. The composite therefore represents a nonidentity class in $\pi_{2p}(S^3)$, and the Hopf fibration carries it to $\pi_{2p}(S^2)$. [Vanishing on the loop space](LoopCup.lagda.md) · [The nonzero class](PrimeClass.lagda.md)
+On $\Omega S^3$, the *p*th power of $u$ vanishes. The transition between the two hemispheres of the based path fibration adds a class from $S^2$ to the loop class. That added class has square zero, and the remaining mixed term in the *p*th power has coefficient $p$. The powers therefore agree over the equator and glue to a positive-degree class on the contractible based path space. Naturality would give $(h^{\ast}u)^p=h^{\ast}(u^p)=0$, a contradiction. The composite therefore represents a nonidentity class in $\pi_{2p}(S^3)$, and the Hopf fibration carries it to $\pi_{2p}(S^2)$. [Vanishing on the loop space](LoopCup.lagda.md) · [The nonzero class](PrimeClass.lagda.md)
 
 For example, take $p=3$. Extending from $\mathbb{CP}^1$ to $\mathbb{CP}^2$ with $q=2$ multiplies the bottom degree by $2^2-2=2$, still nonzero modulo $3$. The next attaching sphere is $S^5$, so the obstruction to extending over $\mathbb{CP}^3$ gives a nonidentity class in $\pi_6(S^2)$. Serre's classical calculation further identifies the $p$-primary component of $\pi_{2p}(S^3)$ with $\mathbb Z/p$. [Serre, Chapter IV, Proposition 7](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Classes.pdf#page=27)
 

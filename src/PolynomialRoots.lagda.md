@@ -68,7 +68,7 @@ To see the recursive step, write $P(X)=a+XT(X)$. If $T(x)-T(z)=U(x)(x-z)$, then 
       rearrange a x z v w = solve! R
 ```
 
-For a degree-$d$ monic polynomial and $d+1$ distinct field elements, `find-nonroot` returns the index of a nonroot. At degree zero any point works since $1\ne 0$. Otherwise, test the first point $z$. If $P(z)=0$, apply the induction hypothesis to the quotient $Q$ on the remaining points. It gives an $x$ with $Q(x)\ne 0$ and $x\ne z$. Since $x-z$ is invertible, $P(x)=Q(x)(x-z)$ is nonzero as well.
+For a monic polynomial of degree $d$ and $d+1$ distinct field elements, `find-nonroot` returns the index of a nonroot. At degree zero any point works since $1\ne 0$. Otherwise, test the first point $z$. If $P(z)=0$, apply the induction hypothesis to the quotient $Q$ on the remaining points. It gives an $x$ with $Q(x)\ne 0$ and $x\ne z$. Since $x-z$ is invertible, $P(x)=Q(x)(x-z)$ is nonzero as well.
 
 ```agda
     find-nonroot : (dec : Discrete K) (d : ℕ) (P : Monic d)
@@ -117,7 +117,7 @@ For $d=m+2$, the coefficients $(0,-1,X^m)$ in this representation give $0+X(-1+X
     simplify x w = solve! R
 ```
 
-In the [prime field](Residues.lagda.md) with $p=n+1$ elements, $d<p$ ensures that $0,\ldots,d$ are distinct representatives. Taking the natural-number index of the selected point gives $q$. The lemma `reduce-power` identifies the reduction of $q^d$ with the $d$th power computed in the field, so the same $q$ witnesses the required incongruence.
+In the [prime field](Residues.lagda.md) with $p=n+1$ elements, $d<p$ ensures that $0,\ldots,d$ are distinct representatives. Taking the natural-number index of the selected point gives $q$. The lemma `reduce-power` identifies the reduction of $q^d$ with the *d*th power computed in the field, so the same $q$ witnesses the required incongruence.
 
 ```agda
 module _ (n : ℕ) (prime : IsPrime (suc n)) where

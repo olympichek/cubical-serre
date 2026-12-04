@@ -73,7 +73,7 @@ extend n f c h (b , Join.push p u i) =
 
 ## Power maps
 
-The degree-$q$ circle map winds the generating loop $q$ times. Its suspension acts on $S^2$ and hence on the 2-truncation $K(\mathbb Z,2)$. Applying this map to paths gives a map on the initial fibre, and applying it to every join factor gives `fiberPower`. The resulting total-space map preserves the base point of $K(\mathbb Z,2)$ in the first coordinate, so its square with `attach` commutes by reflexivity.
+The circle map of degree $q$ winds the generating loop $q$ times. Its suspension acts on $S^2$ and hence on the 2-truncation $K(\mathbb Z,2)$. Applying this map to paths gives a map on the initial fibre, and applying it to every join factor gives `fiberPower`. The resulting total-space map preserves the base point of $K(\mathbb Z,2)$ in the first coordinate, so its square with `attach` commutes by reflexivity.
 
 ```agda
 circlePower : ℕ → S¹ → S¹
@@ -182,7 +182,7 @@ Iso.sec lineIso x = sym (compareLine (Iso.inv rawLineIso x)) ∙ Iso.sec rawLine
 Iso.ret lineIso x = cong (Iso.inv rawLineIso) (sym (compareLine x)) ∙ Iso.ret rawLineIso x
 ```
 
-Under this identification $\psi_q$ acts on the projective line by the suspension of the circle power map. Both maps fix the poles. On a segment, `power∞` carries $r\cdot p^{-1}$ to the composite of the image of $r$ with the reverse of the image of $p$. The calculation `circlePower-natural` identifies this loop with the $q$th power of the original circle coordinate.
+Under this identification $\psi_q$ acts on the projective line by the suspension of the circle power map. Both maps fix the poles. On a segment, `power∞` carries $r\cdot p^{-1}$ to the composite of the image of $r$ with the reverse of the image of $p$. The calculation `circlePower-natural` identifies this loop with the *q*th power of the original circle coordinate.
 
 ```agda
 linePower : (q : ℕ) (u : CP 1) → Iso.fun lineIso (power 1 q u)

@@ -1,6 +1,6 @@
 # Cup powers on the loop space of the 3-sphere
 
-A cocycle $u:S^2\to K(R,2)$ gives a degree-two class on $\Omega S^3$ by suspending $u$ and then looping the resulting map. We show that its $p$th cup power vanishes whenever $p>0$ and $p\cdot1_R=0$. The proof glues two fibre classes to a class on the contractible space of paths starting at the north pole of $S^3$.
+A cocycle $u:S^2\to K(R,2)$ gives a degree-two class on $\Omega S^3$ by suspending $u$ and then looping the resulting map. We show that its *p*th cup power vanishes whenever $p>0$ and $p\cdot1_R=0$. The proof glues two fibre classes to a class on the contractible space of paths starting at the north pole of $S^3$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -49,7 +49,7 @@ private
 
 ```
 
-Take the base to be a suspension. Its north fibre $N$ consists of loops at the north pole, and its south fibre $S$ of paths from north to south. Along the meridian at $a:A$, the transition map is $t(a,q)=q\mathbin{\cdot}\operatorname{merid}(a)$. To glue classes $x$ on $N$ and $y$ on $S$, the required equality on $A\times N$ is $\operatorname{pr}_2^*x=t^*y$.
+Take the base to be a suspension. Its north fibre $N$ consists of loops at the north pole, and its south fibre $S$ of paths from north to south. Along the meridian at $a:A$, the transition map is $t(a,q)=q\mathbin{\cdot}\mathop{\mathrm{merid}}(a)$. To glue classes $x$ on $N$ and $y$ on $S$, the required equality on $A\times N$ is $\mathop{\mathrm{pr}}\nolimits_2^*x=t^*y$.
 
 On cocycle representatives this equality gives a mere homotopy. The conclusion $x=0$ is a proposition, so we may use the homotopy to define `section` by suspension elimination. Shortening each path contracts the total space to the constant path at north. It follows that $x$ factors in cohomology through a point, whose positive-degree cohomology is zero.
 
@@ -131,9 +131,11 @@ The suspension map $S^2\to\Omega S^3$ traverses the meridian at $a$ and returns 
 ```
 
 Write $c_N$ for the loop cocycle and $c_S$ for the same construction on paths from north to south. Appending a meridian gives the identity
+
 $$
-t^*[c_S]=\operatorname{pr}_2^*[c_N]+\operatorname{pr}_1^*[u].
+t^{\ast}[c_S]=\mathop{\mathrm{pr}}\nolimits_2^{\ast}[c_N]+\mathop{\mathrm{pr}}\nolimits_1^{\ast}[u].
 $$
+
 Suppose a cohomology operation $\Phi$ has positive output degree, commutes with pullback, and satisfies $\Phi(x+f^*[u])=\Phi(x)$ for every $f:X\to S^2$. Applying it to this identity gives the gluing condition for $\Phi[c_N]$ and $\Phi[c_S]$. The lemma `path-fibration-glue` now gives $\Phi[c_N]=0$.
 
 ```agda

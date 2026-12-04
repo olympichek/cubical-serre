@@ -1,6 +1,6 @@
 # Degrees of joins of sphere maps
 
-For self-maps $f:S^a\to S^a$ and $g:S^b\to S^b$ of positive-dimensional spheres, the join $f*g$ acts on $S^a*S^b\simeq S^{a+b+1}$ with degree $\deg(f)\deg(g)$. First we compute the degree when one factor is the identity. The general formula then follows by composition.
+For self-maps $f:S^a\to S^a$ and $g:S^b\to S^b$ of positive-dimensional spheres, the join $f\ast g$ acts on $S^a\ast S^b\simeq S^{a+b+1}$ with degree $\deg(f)\deg(g)$. First we compute the degree when one factor is the identity. The general formula then follows by composition.
 
 ```agda
 module JoinDegree where
@@ -46,7 +46,7 @@ There are several useful identifications of a join with a sphere. The degree of 
 
 ## The action on one factor
 
-Joining on the left with $S^0$ suspends the right factor. For the induction on the dimension of the left sphere, we also need the equivalence $(\Sigma A)*B\simeq\Sigma(A*B)$ to carry the action of a self-map $g$ of $B$ to the suspended action. In `join-susp-natural` the only higher-dimensional case is a join segment whose left endpoint runs along a meridian. The cubical filler compares the image of that square under the suspended map with the square formed directly at $g(b)$.
+Joining on the left with $S^0$ suspends the right factor. For the induction on the dimension of the left sphere, we also need the equivalence $(\Sigma A)\ast B\simeq\Sigma(A\ast B)$ to carry the action of a self-map $g$ of $B$ to the suspended action. In `join-susp-natural` the only higher-dimensional case is a join segment whose left endpoint runs along a meridian. The cubical filler compares the image of that square under the suspended map with the square formed directly at $g(b)$.
 
 ```agda
   join-compose : (f : A → C) (g : B → D) (h : C → E₁) (k : D → E₂)
@@ -100,7 +100,7 @@ Joining on the left with $S^0$ suspends the right factor. For the induction on t
 
 ```
 
-Starting with the two-point sphere and moving one suspension out of the join at each step gives `rightIso`. Under it the map $\mathrm{id}_{S^m}*g$ becomes the $(m+1)$-fold suspension of $g$. The inductive step in `right-natural` first moves the suspension past the join and then suspends the equality for the smaller sphere.
+Starting with the two-point sphere and moving one suspension out of the join at each step gives `rightIso`. Under it the map $\mathrm{id}_{S^m}\ast g$ becomes the $(m+1)$-fold suspension of $g$. The inductive step in `right-natural` first moves the suspension past the join and then suspends the equality for the smaller sphere.
 
 ```agda
   rightIso : (m n : ℕ) → Iso (join (S₊ m) (S₊ (suc n))) (S₊ (suc (m + suc n)))
@@ -134,7 +134,7 @@ Starting with the two-point sphere and moving one suspension out of the join at 
 
 ```
 
-Suspension preserves degree. Applying this fact $m+1$ times shows that $\mathrm{id}_{S^m}*g$ has degree $\deg(g)$ in the coordinates of `rightIso`. The change-of-coordinates lemma gives the same answer for any chosen identification with a sphere of the required dimension.
+Suspension preserves degree. Applying this fact $m+1$ times shows that $\mathrm{id}_{S^m}\ast g$ has degree $\deg(g)$ in the coordinates of `rightIso`. The change-of-coordinates lemma gives the same answer for any chosen identification with a sphere of the required dimension.
 
 ```agda
   lift-degree : (m n : ℕ) (g : S₊ (suc n) → S₊ (suc n))
@@ -159,7 +159,7 @@ Suspension preserves degree. Applying this fact $m+1$ times shows that $\mathrm{
 
 ## Multiplicativity
 
-Factor $f*g$ as $(f*\mathrm{id})\circ(\mathrm{id}*g)$. The second factor has degree $\deg(g)$ by `right-degree`. Interchanging the join factors conjugates the first factor to $\mathrm{id}*f$, so its degree is $\deg(f)$. Multiplicativity of degree for composition now gives `joinDegree`.
+Factor $f\ast g$ as $(f\ast\mathrm{id})\circ(\mathrm{id}\ast g)$. The second factor has degree $\deg(g)$ by `right-degree`. Interchanging the join factors conjugates the first factor to $\mathrm{id}\ast f$, so its degree is $\deg(f)$. Multiplicativity of degree for composition now gives `joinDegree`.
 
 ```agda
   conjugate-natural : (e : Iso A B) (s : Iso B C) (f : A → A) (g : B → B)
