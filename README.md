@@ -2,8 +2,8 @@
 
 This library proves Serre’s nonvanishing theorem for the 2-sphere in Cubical Agda. For each prime $p$, the attaching map of the top cell of $\mathbb{CP}^p$ gives a nonidentity class in $\pi_{2p}(S^2)$ via the Hopf fibration. [Documentation](https://olympichek.github.io/cubical-serre/)
 
-- `serreNonvanishing` proves that for every natural number $N$ there exists $k>N$ with a nonidentity class in $\pi_k(S^2)$.
-- `S²-not-truncated` deduces that $S^2$ has no finite h-level.
+- [`serreNonvanishing`](https://olympichek.github.io/cubical-serre/Serre.html#serreNonvanishing) proves that for every natural number $N$ there exists $k>N$ with a nonidentity class in $\pi_k(S^2)$.
+- [`S²-not-truncated`](https://olympichek.github.io/cubical-serre/Serre.html#S²-not-truncated) deduces that $S^2$ has no finite h-level.
 
 ## How the proof works
 
