@@ -66,8 +66,8 @@ serreNonvanishing N with primeAbove N
 Suppose $S^2$ has h-level $n$. For every $k\ge n$ it also has h-level $k$, so its $k$-fold loop space is contractible by `hLevΩ+`. Set-truncating that space gives a contractible $\pi_k(S^2)$. But `serreNonvanishing n` supplies a degree $k>n$ with a class distinct from the identity. Since the conclusion is the empty proposition, we can use the merely existing witness in the proof.
 
 ```agda
-S²-has-no-finite-h-level : (n : HLevel) → ¬ isOfHLevel n S²
-S²-has-no-finite-h-level n level-n =
+S²-not-truncated : (n : HLevel) → ¬ isOfHLevel n S²
+S²-not-truncated n level-n =
   PT.rec isProp⊥ (λ (k , n<k , x , nonzero) →
     nonzero (isContr→isProp (contractible-π k (<-weaken n<k)) x (1π k {A = S²∙})))
     (serreNonvanishing n)
@@ -79,7 +79,4 @@ S²-has-no-finite-h-level n level-n =
     level-k+0 : isOfHLevel (k + 0) S²
     level-k+0 = subst (λ j → isOfHLevel j S²)
                       (gap+n≡k ∙ sym (+-zero k)) (isOfHLevelPlus gap level-n)
-
-S²-not-truncated : (n : HLevel) → ¬ isOfHLevel n S²
-S²-not-truncated = S²-has-no-finite-h-level
 ```
