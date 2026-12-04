@@ -94,7 +94,7 @@ If $E\simeq S^{2m+3}$, its cohomology vanishes in every degree strictly between 
 
 The relevant segment of the Gysin sequence is
 
-$$H^{d+1}(E)\longrightarrow H^d(B)\xrightarrow{\thinspace(-)\smile e\thinspace}H^{d+2}(B)\longrightarrow H^{d+2}(E).$$
+$$H^{d+1}(E)\longrightarrow H^d(B)\xrightarrow{\mspace{3mu}(-)\smile e\mspace{3mu}}H^{d+2}(B)\longrightarrow H^{d+2}(E).$$
 
 When $d+2<2m+3$, both outer groups vanish. By exactness, a class in the kernel of cup with $e$ comes from $H^{d+1}(E)$ and hence is zero. Every class in $H^{d+2}(B)$ maps to zero on $E$, so exactness also supplies a preimage. These are the injectivity and surjectivity proofs in `eulerStep`.
 

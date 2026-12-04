@@ -76,7 +76,7 @@ Looping the suspension of `generator` gives a cocycle $u : \Omega S^3 \to K(G,2)
 
 ```
 
-Taking the *k*th power of $f$ means concatenating the loop $f(z)$ with itself $k$ times at each $z$. The constant loop maps to zero under $u$, and loop concatenation maps to addition. Each successor step therefore adds one copy of the value of $f$. Distributivity in $R$ identifies the resulting sum with $k\thinspace\mathrm{value}(f)$.
+Taking the *k*th power of $f$ means concatenating the loop $f(z)$ with itself $k$ times at each $z$. The constant loop maps to zero under $u$, and loop concatenation maps to addition. Each successor step therefore adds one copy of the value of $f$. Distributivity in $R$ identifies the resulting sum with $k\mspace{3mu}\mathrm{value}(f)$.
 
 ```agda
   valuePower′ : (k : ℕ) (f : S₊ 2 → LoopsS³)
