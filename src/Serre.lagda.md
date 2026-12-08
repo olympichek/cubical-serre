@@ -1,6 +1,6 @@
 # Serre nonvanishing for spheres
 
-Let $N\ge2$. For every bound $B$, some homotopy group $\pi_k(S^N)$ with $k>B$ contains a class distinct from the identity, and we compute such a degree $k$. For $S^2$ we also show that $\pi_{2p}(S^2)$ is nontrivial for every prime $p$. As consequences, the homotopy groups of $S^N$ do not vanish above any bound, and $S^N$ has no finite h-level.
+Let $N\ge2$. For every bound $B$, some homotopy group $\pi_k(S^N)$ with $k>B$ contains a class distinct from the identity, and we compute such a degree $k$. As a consequence, $S^N$ has no finite h-level. For $S^2$ we also show that $\pi_{2p}(S^2)$ is nontrivial for every prime $p$, a degree that the general theorem does not name.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -8,18 +8,17 @@ module Serre where
 
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.HLevels
-open import Cubical.Foundations.Pointed using (Pointed; typ; ua∙)
+open import Cubical.Foundations.Pointed using (Pointed; typ)
 open import Cubical.Data.Empty as ⊥ using (⊥; isProp⊥)
 open import Cubical.Data.Nat
   using (ℕ; zero; suc; doubleℕ; _+_; _·_; +-zero; ·-identityʳ)
 open import Cubical.Data.Nat.Order
   using (_<_; _≤_; <-weaken; ≤<-trans; ≤-trans; ≤-refl; <-suc;
          pred-≤-pred; ≤SumLeft; ≤SumRight; ¬-<-zero; <-irrefl)
-open import Cubical.Data.Sigma using (Σ-syntax; _×_; ∃-syntax)
+open import Cubical.Data.Sigma using (Σ-syntax; _×_)
 open import Cubical.Data.Sum using (_⊎_; inl; inr)
-open import Cubical.HITs.S2.Base using (S²; S²∙)
+open import Cubical.HITs.S2.Base using (S²∙)
 open import Cubical.HITs.Sn.Base using (S₊; S₊∙)
-open import Cubical.HITs.Susp.Base using (S²≃SuspS¹)
 open import Cubical.HITs.SetTruncation using (isContr→isContrSetTrunc)
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁)
 open import Cubical.Homotopy.Group.Base using (π; 1π; hLevΩ+)
@@ -45,7 +44,7 @@ In the statements below, `1π` is the identity class and the sphere $S^N$ is `S�
 ```agda
 SphereNonvanishing : Type₀
 SphereNonvanishing = (N B : ℕ)
-  → ∃[ k ∈ ℕ ] ((B < k) × (Σ[ x ∈ π k (S₊∙ (2 + N)) ] ¬ (x ≡ 1π k {A = S₊∙ (2 + N)})))
+  → Σ[ k ∈ ℕ ] (B < k) × ∥ Σ[ x ∈ π k (S₊∙ (2 + N)) ] ¬ (x ≡ 1π k {A = S₊∙ (2 + N)}) ∥₁
 ```
 
 Given $B$, choose a prime $p>B+2$. We first show that $\pi_k(S^N)$ cannot be trivial for all $k$ with $B<k\le U$, where $U$ is an explicit bound depending on $p$ and $N$.
@@ -67,12 +66,11 @@ private
   ... | inr (i , p) = inl (suc i , cong suc p)
 ```
 
-Each group $\pi_k(S^N)$ with $k\ge1$ is [trivial or nontrivial](SphereGroups.lagda.md), by the Serre finiteness theorem. Since they cannot all be trivial for $B<k\le U$, a [search through this range](FiniteSearch.lagda.md) finds a degree $k$ whose group merely contains a class distinct from the identity. The degree itself is computed and not truncated. The prime $p$ is odd, as the even case requires, and $B\le p-1$. Transporting along the description of $N$ puts the sphere in the form required by the loop class.
+Each group $\pi_k(S^N)$ with $k\ge1$ is [trivial or nontrivial](SphereGroups.lagda.md), by the Serre finiteness theorem. Since they cannot all be trivial for $B<k\le U$, a [search through this range](FiniteSearch.lagda.md) finds a degree $k$ whose group merely contains a class distinct from the identity. The degree itself is computed, and only the class is propositionally truncated. The prime $p$ is odd, as the even case requires, and $B\le p-1$. Transporting along the description of $N$ puts the sphere in the form required by the loop class.
 
 ```agda
-sphereNonvanishingDegree : (N B : ℕ)
-  → Σ[ k ∈ ℕ ] (B < k) × ∥ Σ[ x ∈ π k (S₊∙ (2 + N)) ] ¬ (x ≡ 1π k {A = S₊∙ (2 + N)}) ∥₁
-sphereNonvanishingDegree N B with primeAbove (2 + B)
+sphereNonvanishing : SphereNonvanishing
+sphereNonvanishing N B with primeAbove (2 + B)
 ... | zero , above , prime = ⊥.rec (¬-<-zero above)
 ... | suc n , above , prime = byParity (parity N)
   where
@@ -103,31 +101,33 @@ sphereNonvanishingDegree N B with primeAbove (2 + B)
     (evenLoopClass i n (≤<-trans (≤SumLeft {k = B}) above)))
   byParity (inr (i , p)) = subst Nonvanishing (sym p)
     (fromClass (suc (doubleℕ i)) i (oddLoopClass i n prime))
-
-sphereNonvanishing : SphereNonvanishing
-sphereNonvanishing N B =
-  let (k , B<k , nonzero) = sphereNonvanishingDegree N B
-  in PT.map (λ x → k , B<k , x) nonzero
 ```
 
-## Nonvanishing for the 2-sphere
+## No finite truncation level
 
-The library's 2-sphere `S²` is a higher inductive type with a base point and a 2-cell. It is equivalent to the suspension of the circle, which is `S₊ 2`, by an equivalence that takes the base point to the north pole. The resulting path of pointed types transports nonvanishing from `S₊ 2` to `S²`.
+If a pointed type has h-level $n$, then for every $k\ge n$ it also has h-level $k$, so its $k$-fold loop space is contractible by `hLevΩ+`. Set-truncating that space gives a contractible $\pi_k$.
 
 ```agda
-SerreNonvanishing : Type₀
-SerreNonvanishing =
-  (N : ℕ) → ∃[ k ∈ ℕ ] ((N < k) × (Σ[ x ∈ π k S²∙ ] ¬ (x ≡ 1π k {A = S²∙})))
+contractible-π : ∀ {ℓ} (A : Pointed ℓ) {n : HLevel} → isOfHLevel n (typ A)
+  → (k : ℕ) → n ≤ k → isContr (π k A)
+contractible-π A level-n k (gap , gap+n≡k) =
+  isContr→isContrSetTrunc (hLevΩ+ {A = A} 0 k
+    (subst (λ t → isOfHLevel t (typ A)) (gap+n≡k ∙ sym (+-zero k)) (isOfHLevelPlus gap level-n)))
+```
 
-serreNonvanishing : SerreNonvanishing
-serreNonvanishing = subst
-  (λ A → (N : ℕ) → ∃[ k ∈ ℕ ] ((N < k) × (Σ[ x ∈ π k A ] ¬ (x ≡ 1π k {A = A}))))
-  (sym (ua∙ S²≃SuspS¹ refl)) (sphereNonvanishing 0)
+Suppose $S^N$ has h-level $h$. Then `sphereNonvanishing N h` supplies a degree $k>h$ with a class distinct from the identity, although $\pi_k(S^N)$ is contractible. Since the conclusion is the empty proposition, we can use the merely existing class in the proof.
+
+```agda
+Sⁿ-not-truncated : (N : ℕ) (h : HLevel) → ¬ isOfHLevel h (S₊ (2 + N))
+Sⁿ-not-truncated N h level-h =
+  let (k , h<k , nonzero) = sphereNonvanishing N h
+  in PT.rec isProp⊥ (λ (x , ne) →
+       ne (isContr→isProp (contractible-π (S₊∙ (2 + N)) level-h k (<-weaken h<k)) _ _)) nonzero
 ```
 
 ## Nonvanishing in degree $2p$
 
-The degree found above depends on a search. For $S^2$ we also name the degree: $\pi_{2p}(S^2)$ is nontrivial for every prime $p$.
+The degree found by `sphereNonvanishing` depends on a search. For $S^2$ we also name the degree: $\pi_{2p}(S^2)$ is nontrivial for every prime $p$. This does not follow from the general theorem.
 
 ```agda
 PrimeNonvanishing : Type₀
@@ -174,49 +174,4 @@ primeNonvanishing (suc (suc r)) prime = PT.map nonzero (C.stagesBelow r <-suc)
     obstruction : (h : CP (suc i) → L) → ((x : CP i) → h (include i x) ≡ g x) → ⊥
     obstruction h ext = C.noStage n bound
       (h , f , funExt (λ x → ext (includes 0 r x) ∙ funExt⁻ restrict x) , detected)
-```
-
-## Unbounded homotopy groups
-
-The positive statement implies the negative one: a class distinct from the identity in some $\pi_k(S^N)$ with $k>B$ shows that these groups are not all trivial.
-
-```agda
-SphereGroupsUnbounded : Type₀
-SphereGroupsUnbounded =
-  (N B : ℕ) → ¬ ((k : ℕ) → B < k → isContr (π k (S₊∙ (2 + N))))
-
-sphereGroupsUnbounded : SphereGroupsUnbounded
-sphereGroupsUnbounded N B vanish =
-  let (k , B<k , nonzero) = sphereNonvanishingDegree N B
-  in PT.rec isProp⊥ (λ (x , ne) → ne (isContr→isProp (vanish k B<k) _ _)) nonzero
-```
-
-## No finite truncation level
-
-If a pointed type has h-level $n$, then for every $k\ge n$ it also has h-level $k$, so its $k$-fold loop space is contractible by `hLevΩ+`. Set-truncating that space gives a contractible $\pi_k$.
-
-```agda
-contractible-π : ∀ {ℓ} (A : Pointed ℓ) {n : HLevel} → isOfHLevel n (typ A)
-  → (k : ℕ) → n ≤ k → isContr (π k A)
-contractible-π A level-n k (gap , gap+n≡k) =
-  isContr→isContrSetTrunc (hLevΩ+ {A = A} 0 k
-    (subst (λ t → isOfHLevel t (typ A)) (gap+n≡k ∙ sym (+-zero k)) (isOfHLevelPlus gap level-n)))
-```
-
-Suppose $S^2$ has h-level $n$. Then `serreNonvanishing n` supplies a degree $k>n$ with a class distinct from the identity, although $\pi_k(S^2)$ is contractible. Since the conclusion is the empty proposition, we can use the merely existing witness in the proof.
-
-```agda
-S²-not-truncated : (n : HLevel) → ¬ isOfHLevel n S²
-S²-not-truncated n level-n =
-  PT.rec isProp⊥ (λ (k , n<k , x , nonzero) →
-    nonzero (isContr→isProp (contractible-π S²∙ level-n k (<-weaken n<k)) x (1π k {A = S²∙})))
-    (serreNonvanishing n)
-```
-
-Suppose $S^N$ has h-level $h$. Then $\pi_k(S^N)$ is contractible for every $k\ge h$, which `sphereGroupsUnbounded` refutes with $B=h$.
-
-```agda
-Sⁿ-not-truncated : (N : ℕ) (h : HLevel) → ¬ isOfHLevel h (S₊ (2 + N))
-Sⁿ-not-truncated N h level-h =
-  sphereGroupsUnbounded N h (λ k h<k → contractible-π (S₊∙ (2 + N)) level-h k (<-weaken h<k))
 ```
