@@ -119,7 +119,7 @@ module _ {ℓ} (Y : Pointed ℓ) (connected : (p : typ (Ω Y)) → ∥ p ≡ ref
 
 ## Values in a residue ring
 
-Take $G$ to be the additive group of $\mathbb Z/(n+1)$. The isomorphism $H^{m+1}(S^{m+1};G)\cong G$ assigns to $f$ the value of $b\circ f$. It is a group isomorphism, so it vanishes only on the zero class and takes a $k$-fold sum to $k$ times the value. As in the [degree-two case](BottomClass.lagda.md), the scalar $k$ is represented by its residue.
+Take $G$ to be the additive group of $\mathbb Z/(n+1)$. The isomorphism $H^{m+1}(S^{m+1};G)\cong G$ assigns to $f$ the value of $b\circ f$. It is a group isomorphism, so it vanishes only on the zero class and takes a $k$-fold sum to $k$ times the value. The scalar $k$ is represented by its residue.
 
 ```agda
 module Value (n : ℕ) {ℓ} (Y : Pointed ℓ) (connected : (p : typ (Ω Y)) → ∥ p ≡ refl ∥₁)

@@ -1,13 +1,12 @@
 # Cup powers of classes of even degree
 
-For spheres of higher dimension the loop class no longer has degree two. This module repeats the [degree-two calculation](CupPower.lagda.md) for a class of arbitrary degree $d$. Its *n*th cup power lies in $H^{nd}(X;R)$. If $d$ is even, $x^2=0$ and $p\cdot 1_R=0$, then $(y+x)^p=y^p$.
+Let $R$ be a commutative ring and $x$ a class of degree $d$ with coefficients in $R$. Its *n*th cup power lies in $H^{nd}(X;R)$. If $d$ is even, $x^2=0$ and $p\cdot 1_R=0$, then $(y+x)^p=y^p$ for every class $y$ of degree $d$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
 module GradedPower where
 
 open import Cubical.Foundations.Prelude
-open import Cubical.Foundations.HLevels
 open import Cubical.Foundations.Transport
 open import Cubical.Data.Nat
   using (ℕ; zero; suc; _·_; +-comm; discreteℕ; isEvenT; module PlusBis)
@@ -23,12 +22,15 @@ open import Cubical.Cohomology.EilenbergMacLane.Base
   using (coHom; coHomGr; coHomFun; _+ₕ_; 0ₕ)
 open import Cubical.Cohomology.EilenbergMacLane.CupProduct
 open import Cubical.Cohomology.EilenbergMacLane.RingStructure using (H*R)
-open import CupPower using (module SquareZero; cup-natural)
+
+import SquareZero
 
 open PlusBis
 ```
 
-The product $x^n\smile x$ has degree $nd+d$, written with the library's addition `+'`. The path `powerDegree` identifies this index with $(n+1)d$, so that `gradedPower` returns a class in the stated degree. Naturality under pullback follows by induction, as in degree two.
+The product $x^n\smile x$ has degree $nd+d$, written with the library's addition `+'`. The path `powerDegree` identifies this index with $(n+1)d$, so that `gradedPower` returns a class in the stated degree.
+
+Pullback acts on a representative $g:X\to K(R,n)$ by precomposition, and the cup product acts pointwise on two representatives. This gives naturality on representatives by reflexivity. Since equality of cohomology classes is a proposition, set-truncation elimination gives `cup-natural` on all classes. Induction then gives naturality of every cup power, with `substCommSlice` carrying the pullback across the change of degree.
 
 ```agda
 powerDegree : (d n : ℕ) → (n · d) +' d ≡ suc n · d
@@ -44,6 +46,11 @@ module _ {ℓ} {R : CommRing ℓ} where
   gradedPower {X = X} d (suc n) x =
     subst (λ k → coHom k G X) (powerDegree d n) (gradedPower d n x ⌣[ R ]C x)
 
+  cup-natural : ∀ {ℓ' ℓ''} {X : Type ℓ'} {Y : Type ℓ''} (n m : ℕ) (f : X → Y)
+    (x : coHom n G Y) (y : coHom m G Y)
+    → coHomFun (n +' m) f (x ⌣[ R ]C y) ≡ coHomFun n f x ⌣[ R ]C coHomFun m f y
+  cup-natural n m f = ST.elim2 (λ _ _ → ST.isSetPathImplicit) λ g h → refl
+
   gradedPower-natural : ∀ {ℓ' ℓ''} {X : Type ℓ'} {Y : Type ℓ''} (d n : ℕ)
     (f : X → Y) (x : coHom d G Y)
     → coHomFun (n · d) f (gradedPower d n x) ≡ gradedPower d n (coHomFun d f x)
@@ -52,7 +59,7 @@ module _ {ℓ} {R : CommRing ℓ} where
     sym (substCommSlice (λ k → coHom k G Y) (λ k → coHom k G X)
           (λ k → coHomFun k f) (powerDegree d n) (gradedPower d n x ⌣[ R ]C x))
     ∙ cong (subst (λ k → coHom k G X) (powerDegree d n))
-        (cup-natural {R = R} (n · d) d f (gradedPower d n x) x
+        (cup-natural (n · d) d f (gradedPower d n x) x
          ∙ cong (λ z → z ⌣[ R ]C coHomFun d f x) (gradedPower-natural d n f x))
 ```
 
@@ -70,7 +77,7 @@ Two descriptions of the same degree may differ by a path of natural numbers. Van
 
 ## Adding a class of square zero
 
-As before we calculate in the total cohomology ring. The inclusion of degree $d$ sends a cup power to the ordinary power, and constant classes carry the scalar $p\cdot 1_R$. Two classes of even degree $d$ commute, since the sign in graded commutativity is $(-1)^{d\cdot d}=1$.
+We now calculate in the total cohomology ring $H^{\ast}(X;R)=\bigoplus_k H^k(X;R)$, which puts all degrees in one ring, and apply the [square-zero calculation](SquareZero.lagda.md) there. The inclusion of degree $d$ sends a cup power to the ordinary power, and constant classes carry the scalar $p\cdot 1_R$. Two classes of even degree $d$ commute, since the sign in graded commutativity is $(-1)^{d\cdot d}=1$.
 
 ```agda
 module _ {ℓ ℓ'} {R : CommRing ℓ} {X : Type ℓ'} where
@@ -79,7 +86,7 @@ module _ {ℓ ℓ'} {R : CommRing ℓ} {X : Type ℓ'} where
     ring = CommRing→Ring R
     total = H*R ring X
     module T = RingStr (snd total)
-    module B = SquareZero total
+    module B = SquareZero.SquareZero total
 
     hom : (k : ℕ) → coHom k G X → fst total
     hom = base

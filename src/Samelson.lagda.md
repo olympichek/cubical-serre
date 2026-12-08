@@ -81,9 +81,6 @@ module Commutator (R : CommRing ℓ-zero) (a' : ℕ) (a-odd : isOddT (suc a')) w
     A = S₊ a
     ∗ = ptSn a
 
-    cup : EM G a → EM G a → EM G d
-    cup s t = _⌣ₖ_ {G'' = ring} {n = a} {m = a} s t
-
   generator : A → EM G a
   generator = fst (gen-HⁿSⁿ-raw ring a)
 

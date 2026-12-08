@@ -1,6 +1,6 @@
-# Nonzero cup powers of classes of higher even degree
+# Nonzero cup powers on projective space
 
-Let $F$ be a field and let $z\in H^{2j}(\mathbb{CP}^{m+1};F)$ be nonzero. We show that $z^k\neq 0$ whenever $kj\leq m+1$. For $j=1$ this is the [degree-two statement](ProjectiveCup.lagda.md). The general case uses the same [Gysin equivalence](ProjectiveGysin.lagda.md), now applied $j$ times to write $z$ as a nonzero scalar multiple of the *j*th power of the Euler class. The powers are the [graded cup powers](GradedPower.lagda.md).
+Let $F$ be a field and let $z\in H^{2j}(\mathbb{CP}^{m+1};F)$ be nonzero. We show that $z^k\neq 0$ whenever $kj\leq m+1$. The [Gysin equivalence](ProjectiveGysin.lagda.md), applied $j$ times, writes $z$ as a nonzero scalar multiple of the *j*th power of the Euler class. The powers are the [graded cup powers](GradedPower.lagda.md).
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -44,7 +44,7 @@ degreeBound m j k le = subst (_< 3 + doubleℕ m) (sym (mul-double k j))
 
 ## Cancelling the Euler class
 
-Write $B=\mathbb{CP}^{m+1}$ and $H^d=H^d(B;F)$. As in degree two, `scalar` assigns to $a\in F$ its constant class in $H^0$, and reindexing along an equality of degrees preserves the zero class in both directions. Cup product on the left commutes with such a reindexing of the right factor.
+Write $B=\mathbb{CP}^{m+1}$ and $H^d=H^d(B;F)$. The map `scalar` assigns to $a\in F$ its constant class in $H^0$, and reindexing along an equality of degrees preserves the zero class in both directions. Cup product on the left commutes with such a reindexing of the right factor.
 
 ```agda
 module GradedProjectivePowers (m : ℕ) (F : Field ℓ-zero) where

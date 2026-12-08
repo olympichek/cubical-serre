@@ -30,8 +30,7 @@ open import Cubical.Cohomology.EilenbergMacLane.CupProduct
 open import Cubical.Cohomology.EilenbergMacLane.Groups.Sn
   using (Hⁿ[Sⁿ,G]≅G; isContr-Hᵐ⁺ⁿ[Sⁿ,G]; gen-HⁿSⁿ-raw; gen-HⁿSⁿ-raw↦1)
 open import Cubical.Relation.Nullary using (¬_)
-open import CupPower using (cup-natural)
-open import GradedPower using (gradedPower; gradedPower-natural; graded-translation)
+open import GradedPower using (cup-natural; gradedPower; gradedPower-natural; graded-translation)
 open import LoopCup using (path-fibration-glue)
 open import Doubling using (even-double)
 open import LoopClass using (LoopClass)

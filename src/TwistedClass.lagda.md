@@ -31,8 +31,7 @@ open import Cubical.Cohomology.EilenbergMacLane.Base
   using (coHom; coHomGr; coHomFun; _+ₕ_; -ₕ_; 0ₕ)
 open import Cubical.Cohomology.EilenbergMacLane.CupProduct
 open import Cubical.Cohomology.EilenbergMacLane.RingStructure using (H*R)
-open import CupPower using (cup-natural)
-open import GradedPower using (gradedPower; gradedPower-natural; graded-translation)
+open import GradedPower using (cup-natural; gradedPower; gradedPower-natural; graded-translation)
 open import LoopCup using (path-fibration-glue)
 
 open PlusBis
@@ -93,8 +92,8 @@ module Twisted (R : CommRing ℓ-zero) (a' : ℕ) {A : Type₀}
     a = suc a'
     d = a +' a
 
-    cup : EM G a → EM G a → EM G d
-    cup s t = _⌣ₖ_ {G'' = ring} {n = a} {m = a} s t
+  cup : EM G a → EM G a → EM G d
+  cup s t = _⌣ₖ_ {G'' = ring} {n = a} {m = a} s t
 
   Fibre : Type₀
   Fibre = EM G a × EM G d
