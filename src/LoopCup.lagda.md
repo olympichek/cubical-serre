@@ -49,7 +49,7 @@ private
 
 ```
 
-Take the base to be a suspension. Its north fibre $N$ consists of loops at the north pole, and its south fibre $S$ of paths from north to south. Along the meridian at $a:A$, the transition map is $t(a,q)=q\mathbin{\cdot}\mathop{\mathrm{merid}}(a)$. To glue classes $x$ on $N$ and $y$ on $S$, the required equality on $A\times N$ is $\mathop{\mathrm{pr}}\nolimits_2^*x=t^*y$.
+Take the base to be a suspension. Its north fibre $N$ consists of loops at the north pole, and its south fibre $S$ of paths from north to south. Along the meridian at $a:A$, the transition map is $t(a,q)=q\mathbin{\cdot}\mathop{\mathrm{merid}}(a)$. To glue classes $x$ on $N$ and $y$ on $S$, the required equality on $A\times N$ is $\mathop{\mathrm{pr}}\nolimits_2^{\ast}x=t^{\ast}y$.
 
 On cocycle representatives this equality gives a mere homotopy. The conclusion $x=0$ is a proposition, so we may use the homotopy to define `section` by suspension elimination. Shortening each path contracts the total space to the constant path at north. It follows that $x$ factors in cohomology through a point, whose positive-degree cohomology is zero.
 
@@ -132,7 +132,7 @@ $$
 t^{\ast}[c_S]=\mathop{\mathrm{pr}}\nolimits_2^{\ast}[c_N]+\mathop{\mathrm{pr}}\nolimits_1^{\ast}[u].
 $$
 
-Suppose a cohomology operation $\Phi$ has positive output degree, commutes with pullback, and satisfies $\Phi(x+f^*[u])=\Phi(x)$ for every $f:X\to S^2$. Applying it to this identity gives the gluing condition for $\Phi[c_N]$ and $\Phi[c_S]$. The lemma `path-fibration-glue` now gives $\Phi[c_N]=0$.
+Suppose a cohomology operation $\Phi$ has positive output degree, commutes with pullback, and satisfies $\Phi(x+f^{\ast}[u])=\Phi(x)$ for every $f:X\to S^2$. Applying it to this identity gives the gluing condition for $\Phi[c_N]$ and $\Phi[c_S]$. The lemma `path-fibration-glue` now gives $\Phi[c_N]=0$.
 
 ```agda
   module _ {H : AbGroup ℓ-zero} (k : ℕ)

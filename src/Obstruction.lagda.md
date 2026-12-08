@@ -24,7 +24,7 @@ open import Projective using (CP; HopfFiber; sphereFiberIso; attach; include; ex
 
 ```
 
-Let $b : S^{2n+1}\to\Omega S^3$ be this composite and set $c=b(*)$ at the sphere's base point. The function $z\mapsto b(z)\cdot c^{-1}$ sends that point to $c\cdot c^{-1}$, canonically equal to the constant loop. It thus defines a pointed map even though $g$ has no base-point condition. Taking its homotopy class and using $\pi_{2n+1}(\Omega S^3)\cong\pi_{2n+2}(S^3)$ gives the element in `attaching-class`.
+Let $b : S^{2n+1}\to\Omega S^3$ be this composite and set $c=b(\ast)$ at the sphere's base point. The function $z\mapsto b(z)\cdot c^{-1}$ sends that point to $c\cdot c^{-1}$, canonically equal to the constant loop. It thus defines a pointed map even though $g$ has no base-point condition. Taking its homotopy class and using $\pi_{2n+1}(\Omega S^3)\cong\pi_{2n+2}(S^3)$ gives the element in `attaching-class`.
 
 ```agda
 attaching-class : (n : ℕ) (g : CP n → fst (Ω (S₊∙ 3)))

@@ -1,6 +1,6 @@
 # The loop class of an odd-dimensional sphere
 
-Let $a=2j+2$ and consider $S^{a+1}$, the suspension of $S^a$. A cocycle $u:S^a\to K(R,a)$ gives a class of degree $a$ on $\Omega S^{a+1}$, exactly as in the [case $a=2$](LoopCup.lagda.md). Since $a$ is even, the same argument shows that its *p*th cup power vanishes when $p\cdot1_R=0$. The suspension map $S^a\to\Omega S^{a+1}$ pulls the class back to $u$.
+Let $a=2j+2$ and consider $S^{a+1}$, the suspension of $S^a$. A cocycle $u:S^a\to K(R,a)$ gives a class of degree $a$ on $\Omega S^{a+1}$, exactly as in the case $a=2$ of [the loop-space calculation](LoopCup.lagda.md). Since $a$ is even, the same argument shows that its *p*th cup power vanishes when $p\cdot1_R=0$. The suspension map $S^a\to\Omega S^{a+1}$ pulls the class back to $u$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}

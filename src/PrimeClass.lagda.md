@@ -66,7 +66,7 @@ Restrict $g$ to the attaching sphere of $\mathbb{CP}^p$. If the resulting based 
 
 ```
 
-Consider the pullback $x=h^*[u]\in H^2(\mathbb{CP}^p;\mathbb F_p)$. If $x=0$, its restriction to the bottom sphere is zero. But $h$ restricts to $g$ on the preceding stage, so this restriction has the nonzero coefficient recorded by `detected`. It follows that $x\ne0$, and the [projective cup-power calculation](ProjectiveCup.lagda.md) gives $x^p\ne0$.
+Consider the pullback $x=h^{\ast}[u]\in H^2(\mathbb{CP}^p;\mathbb F_p)$. If $x=0$, its restriction to the bottom sphere is zero. But $h$ restricts to $g$ on the preceding stage, so this restriction has the nonzero coefficient recorded by `detected`. It follows that $x\ne0$, and the [projective cup-power calculation](ProjectiveCup.lagda.md) gives $x^p\ne0$.
 
 ```agda
       class-nonzero : ¬ class ≡ 0ₕ 2 {G = G}
@@ -76,7 +76,7 @@ Consider the pullback $x=h^*[u]\in H^2(\mathbb{CP}^p;\mathbb F_p)$. If $x=0$, it
 
 ```
 
-Naturality gives a second calculation of the same power. The [loop-space calculation](LoopCup.lagda.md) gives $[u]^p=0$, so $x^p=h^*([u]^p)=0$. These are the two conclusions combined by `obstruction`.
+Naturality gives a second calculation of the same power. The [loop-space calculation](LoopCup.lagda.md) gives $[u]^p=0$, so $x^p=h^{\ast}([u]^p)=0$. These are the two conclusions combined by `obstruction`.
 
 ```agda
       power-zero : cupPower {R = R} (suc n) class ≡ 0ₕ (doubleℕ (suc n)) {G = G}

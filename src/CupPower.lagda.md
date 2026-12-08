@@ -1,6 +1,6 @@
 # Cup powers and classes pulled back from the 2-sphere
 
-Let $R$ be a commutative ring with $p\cdot 1_R=0$. Given $f:X\to S^2$ and classes $y\in H^2(X;R)$ and $u\in H^2(S^2;R)$, we prove $(y+f^*u)^p=y^p$. The two ingredients are that degree-two classes commute and that $(f^*u)^2=0$.
+Let $R$ be a commutative ring with $p\cdot 1_R=0$. Given $f:X\to S^2$ and classes $y\in H^2(X;R)$ and $u\in H^2(S^2;R)$, we prove $(y+f^{\ast}u)^p=y^p$. The two ingredients are that degree-two classes commute and that $(f^{\ast}u)^2=0$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
