@@ -13,7 +13,6 @@ open import Cubical.Foundations.Isomorphism using (Iso)
 open import Cubical.Data.Nat
 open import Cubical.Data.Sigma
 open import Cubical.Algebra.AbGroup.Base
-open import Cubical.Algebra.Ring using (module RingTheory)
 open import Cubical.HITs.Susp.Base
 open import Cubical.HITs.SetTruncation as ST
 import Cubical.HITs.PropositionalTruncation as PT

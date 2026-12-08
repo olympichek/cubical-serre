@@ -207,7 +207,7 @@ When $p\le m+2$ we instead assume that the attaching map composed with $g$ is co
     extend (height j m) g c filler , f , restrict , detected
 ```
 
-Starting from a map $f_0$ of nonzero value, the first stage is $f_0$ after the collapse. The stages below the prime need nothing more. To pass the prime we assume that every map from a higher attaching sphere to $L$ is merely constant, and each further stage then uses one of the two steps, according to whether $m+2<p$. The results are propositional truncations since each step uses a merely existing homotopy.
+Starting from a map $f_0$ of nonzero value, the first stage is $f_0$ after the collapse. The stages below the prime need nothing more. To reach the stage of index $M$ past the prime, we assume that every map to $L$ from an attaching sphere of a lower stage $m<M$ with $p\le m+2$ is merely constant. Each further stage then uses one of the two steps, according to whether $m+2<p$. Only attaching spheres below the target stage enter, which bounds the homotopy groups that the hypothesis concerns. The results are propositional truncations since each step uses a merely existing homotopy.
 
 ```agda
   module _ (f₀ : S₊ D → L) (detected : ¬ (value f₀ ≡ fzero)) where
@@ -220,12 +220,16 @@ Starting from a map $f_0$ of nonzero value, the first stage is $f_0$ after the c
     stageBelow (suc m) below =
       PT.rec PT.squash₁ (Below.step m below) (stageBelow m (≤-trans (≤-suc ≤-refl) below))
 
-    module _ (constant : (m : ℕ) → suc n ≤ suc (suc m) → (φ : HopfFiber (height j m) → L)
-                       → ∥ Σ[ c ∈ L ] ((u : HopfFiber (height j m)) → c ≡ φ u) ∥₁) where
-      stage : (m : ℕ) → ∥ Stage m ∥₁
-      stage zero = ∣ initial ∣₁
-      stage (suc m) with splitℕ-< (suc (suc m)) (suc n)
-      ... | inl below = PT.rec PT.squash₁ (Below.step m below) (stage m)
-      ... | inr above = PT.rec PT.squash₁ (λ s → PT.map (λ (c , filler) → extendStage m s c filler)
-                          (constant m above (fst s ∘ attach (height j m)))) (stage m)
+    stage : (M : ℕ)
+      → ((m : ℕ) → m < M → suc n ≤ suc (suc m) → (φ : HopfFiber (height j m) → L)
+         → ∥ Σ[ c ∈ L ] ((u : HopfFiber (height j m)) → c ≡ φ u) ∥₁)
+      → ∥ Stage M ∥₁
+    stage zero constant = ∣ initial ∣₁
+    stage (suc m) constant with splitℕ-< (suc (suc m)) (suc n)
+    ... | inl below = PT.rec PT.squash₁ (Below.step m below)
+            (stage m (λ m' m'<m → constant m' (≤-trans m'<m (≤-suc ≤-refl))))
+    ... | inr above = PT.rec PT.squash₁
+            (λ s → PT.map (λ (c , filler) → extendStage m s c filler)
+              (constant m ≤-refl above (fst s ∘ attach (height j m))))
+            (stage m (λ m' m'<m → constant m' (≤-trans m'<m (≤-suc ≤-refl))))
 ```

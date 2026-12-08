@@ -1,6 +1,6 @@
 # Projective stages from a loop class
 
-Fix a prime $p$ and a [loop class](LoopClass.lagda.md) of even degree on $\Omega S^N$ with coefficients in $\mathbb F_p$. We extend its detecting map over projective spaces, using the [stages](Tower.lagda.md), and show that no stage reaches far enough. Both theorems in [the main module](Serre.lagda.md) use this. For $S^2$ we work on $S^3$, where the stages below the prime already lead to a nonidentity attaching class. For $S^N$ we assume that the high homotopy groups vanish, which lets the stages pass the prime.
+Fix a prime $p$ and a [loop class](LoopClass.lagda.md) of even degree on $\Omega S^N$ with coefficients in $\mathbb F_p$. We extend its detecting map over projective spaces, using the [stages](Tower.lagda.md), and show that no stage reaches far enough. [The main module](Serre.lagda.md) uses this twice. For $\pi_{2p}(S^2)$ we work on $S^3$, where the stages below the prime already lead to a nonidentity attaching class. For $S^N$ we assume that the homotopy groups in a bounded range of degrees vanish, which lets the stages pass the prime.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -14,7 +14,7 @@ open import Cubical.Algebra.CommRing.Base using (CommRing→AbGroup)
 open import Cubical.Data.Empty as ⊥ using (⊥; isProp⊥)
 open import Cubical.Data.Nat using (ℕ; suc; _+_; _·_; doubleℕ; +-comm)
 open import Cubical.Data.Nat.Order
-  using (_<_; _≤_; ≤-refl; ≤-suc; ≤-trans; ≤SumLeft; pred-≤-pred; suc-≤-suc)
+  using (_<_; _≤_; ≤-refl; ≤-suc; ≤-trans; ≤-+ʳ; ≤SumLeft; pred-≤-pred; suc-≤-suc)
 open import Cubical.Data.Sigma using (Σ-syntax)
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁)
 open import Cubical.HITs.SetTruncation using (∣_∣₂)
@@ -26,7 +26,7 @@ open import Cubical.Homotopy.Connected using (isConnected; isConnectedPath; isCo
 open import Cubical.Homotopy.Loopspace using (Ω)
 open import Cubical.Cohomology.EilenbergMacLane.Base using (coHom; coHomFun; 0ₕ)
 open import Cubical.Relation.Nullary using (¬_)
-open import Doubling using (≤double)
+open import Doubling using (≤double; double-mono)
 open import GradedPower using (gradedPower; gradedPower-natural)
 open import JoinDegree using (fiberPowerDegree)
 open import LoopClass using (LoopClass)
@@ -73,9 +73,10 @@ module ClassStages (N j n : ℕ) (prime : IsPrime (suc n)) (class : LoopClass N 
   stagesBelow : (m : ℕ) → suc m < suc n → ∥ Stage m ∥₁
   stagesBelow = T.stageBelow f₀ (V.valueDetects f₀ detected)
 
-  stages : ((m : ℕ) → suc n ≤ suc (suc m) → (φ : HopfFiber (height j m) → L)
-             → ∥ Σ[ c ∈ L ] ((u : HopfFiber (height j m)) → c ≡ φ u) ∥₁)
-    → (m : ℕ) → ∥ Stage m ∥₁
+  stages : (M : ℕ)
+    → ((m : ℕ) → m < M → suc n ≤ suc (suc m) → (φ : HopfFiber (height j m) → L)
+       → ∥ Σ[ c ∈ L ] ((u : HopfFiber (height j m)) → c ≡ φ u) ∥₁)
+    → ∥ Stage M ∥₁
   stages = T.stage f₀ (V.valueDetects f₀ detected)
 ```
 
@@ -116,25 +117,36 @@ A nonzero class of degree $2(j+1)$ on $\mathbb{CP}^{M+j+1}$ has nonzero *p*th cu
 
 ## Bounded homotopy groups
 
-Suppose now that $\pi_k(S^N)$ is trivial for all $k>B$, where $B\le n$. Consider the cell attached along $S^{2i+1}$ with $i=j+1+m$ and $p\le m+2$, and a map $\varphi$ from this sphere to $\Omega S^N$. Its [class](Obstruction.lagda.md) lies in $\pi_{2i+2}(S^N)$. Here $B\le n\le m+1<2i+2$, so this group is trivial by hypothesis and $\varphi$ is merely constant. The stages therefore pass the prime, and the stage of index $M=p(j+1)$ gives a contradiction.
+Let $M=p(j+1)$. The stage of index $M$ only uses the attaching spheres of the stages $m<M$. The sphere of stage $m$ has dimension $2(m+j+1)+1$, so its maps to $\Omega S^N$ represent elements of $\pi_{2(m+j+2)}(S^N)$, and these degrees are at most $U=2(M+j+1)$.
+
+```agda
+upperBound : (j n : ℕ) → ℕ
+upperBound j n = suc (suc (doubleℕ (suc n · suc j + j)))
+```
+
+Suppose now that $\pi_k(S^N)$ is trivial for all $k$ with $B<k\le U$, where $B\le n$. Consider the cell attached along $S^{2i+1}$ with $i=j+1+m$, $m<M$ and $p\le m+2$, and a map $\varphi$ from this sphere to $\Omega S^N$. Its [class](Obstruction.lagda.md) lies in $\pi_{2i+2}(S^N)$. Here $B\le n\le m+1<2i+2\le U$, so this group is trivial by hypothesis and $\varphi$ is merely constant. The stages therefore reach index $M$, which gives a contradiction.
 
 ```agda
 loopClass-contradiction : (N j n : ℕ) (prime : IsPrime (suc n)) (class : LoopClass N j n)
-  (B : ℕ) → B ≤ n → ((k : ℕ) → B < k → isContr (π k (S₊∙ (2 + N)))) → ⊥
+  (B : ℕ) → B ≤ n
+  → ((k : ℕ) → B < k → k ≤ upperBound j n → isContr (π k (S₊∙ (2 + N)))) → ⊥
 loopClass-contradiction N j n prime class B small vanish =
-  PT.rec isProp⊥ (C.noStage M (≤-suc (≤SumLeft {k = j}))) (C.stages constant M)
+  PT.rec isProp⊥ (C.noStage M (≤-suc (≤SumLeft {k = j}))) (C.stages M constant)
   where
   module C = ClassStages N j n prime class
   Y = S₊∙ (2 + N)
   M = suc n · suc j
 
-  constant : (m : ℕ) → suc n ≤ suc (suc m) → (φ : HopfFiber (height j m) → typ (Ω Y))
+  constant : (m : ℕ) → m < M → suc n ≤ suc (suc m) → (φ : HopfFiber (height j m) → typ (Ω Y))
     → ∥ Σ[ c ∈ typ (Ω Y) ] ((u : HopfFiber (height j m)) → c ≡ φ u) ∥₁
-  constant m above φ = sphereClass-trivial Y (height j m) φ
-    (isContr→isProp (vanish _ high) _ _)
+  constant m m<M above φ = sphereClass-trivial Y (height j m) φ
+    (isContr→isProp (vanish _ high low) _ _)
     where
     high : B < suc (suc (doubleℕ (height j m)))
     high = suc-≤-suc (≤-trans small (≤-trans (pred-≤-pred above)
       (suc-≤-suc (≤-trans (≤SumLeft {k = j}) (≤-trans (≤double (m + j))
         (≤-suc (≤-suc ≤-refl)))))))
+
+    low : suc (suc (doubleℕ (height j m))) ≤ upperBound j n
+    low = suc-≤-suc (suc-≤-suc (double-mono (height j m) (M + j) (≤-+ʳ m<M)))
 ```
