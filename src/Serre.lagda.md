@@ -127,6 +127,8 @@ sphereNonvanishing N B with primeAbove (2 + B)
      in doubleℕ (p + i + r) , high i r , nonzero)
 ```
 
+## No finite h-level
+
 If a pointed type has h-level $n$, then for every ${k\ge n}$ it also has h-level $k$, so its $k$-fold loop space is contractible by `hLevΩ+`. Set-truncating that space gives a contractible $\pi_k$.
 
 ```agda
