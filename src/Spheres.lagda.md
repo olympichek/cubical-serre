@@ -39,7 +39,7 @@ open import Obstruction using (sphereClass-trivial)
 open import Tower using (height; includes; collapse; cellIso; module Stages)
 ```
 
-Fix $N\ge2$, a prime $p=n+1$ and a loop class $b$ of degree $D=2j+2$ on $\Omega S^N$, detected by a map $f_0:S^D\to\Omega S^N$. The sphere is simply connected, so every loop is merely constant. This is the connectivity hypothesis of the [value function](SphereValue.lagda.md) and of the stages.
+Fix ${N\ge2}$, a prime ${p=n+1}$ and a loop class $b$ of degree ${D=2j+2}$ on $\Omega S^N$, detected by a map ${f_0:S^D\to\Omega S^N}$. The sphere is simply connected, so every loop is merely constant. This is the connectivity hypothesis of the [value function](SphereValue.lagda.md) and of the stages.
 
 ```agda
 module ClassStages (N j n : ℕ) (prime : IsPrime (suc n)) (class : LoopClass N j n) where
@@ -76,7 +76,7 @@ module ClassStages (N j n : ℕ) (prime : IsPrime (suc n)) (class : LoopClass N 
   stages = T.stage f₀ (V.valueDetects f₀ detected)
 ```
 
-Take a stage of index $M$ with $p(j+1)\le M+j+1$, a map $g$ on $\mathbb{CP}^{M+j+1}$ whose restriction to $\mathbb{CP}^{j+1}$ is $f$ after the collapse, where $f$ has nonzero value. Let $z=g^{\ast}[b]$. If $z$ were zero, so would be its restriction $[b\circ f\circ\mathrm{collapse}]$. The [collapse is injective](TopCell.lagda.md) on cohomology in degree $D$, so $[b\circ f]$ would vanish, contrary to the value of $f$.
+Take a stage of index $M$ with ${p(j+1)\le M+j+1}$, a map $g$ on $\mathbb{CP}^{M+j+1}$ whose restriction to $\mathbb{CP}^{j+1}$ is $f$ after the collapse, where $f$ has nonzero value. Let ${z=g^{\ast}[b]}$. If $z$ were zero, so would be its restriction ${[b\circ f\circ\mathrm{collapse}]}$. The [collapse is injective](TopCell.lagda.md) on cohomology in degree $D$, so ${[b\circ f]}$ would vanish, contrary to the value of $f$.
 
 ```agda
   noStage : (M : ℕ) → suc n · suc j ≤ suc (M + j) → Stage M → ⊥
@@ -103,7 +103,7 @@ Take a stage of index $M$ with $p(j+1)\le M+j+1$, a map $g$ on $\mathbb{CP}^{M+j
                 ∙ cong (coHomFun {G = G} D (Iso.inv (cellIso j))) on-cell
 ```
 
-A nonzero class of degree $2(j+1)$ on $\mathbb{CP}^{M+j+1}$ has nonzero *p*th cup power, because $p(j+1)\le M+j+1$. But $z^p=g^{\ast}([b]^p)$ by naturality, and $[b]^p=0$. [Cup powers on projective space](ProjectivePower.lagda.md)
+A nonzero class of degree ${2(j+1)}$ on $\mathbb{CP}^{M+j+1}$ has nonzero *p*th cup power, because ${p(j+1)\le M+j+1}$. But ${z^p=g^{\ast}([b]^p)}$ by naturality, and ${[b]^p=0}$. [Cup powers on projective space](ProjectivePower.lagda.md)
 
 ```agda
     z-power : gradedPower {R = R} D (suc n) z ≡ 0ₕ (suc n · D) {G = G}
@@ -113,13 +113,13 @@ A nonzero class of degree $2(j+1)$ on $\mathbb{CP}^{M+j+1}$ has nonzero *p*th cu
 
 ## Candidate degrees
 
-Let $M=(p-1)(j+1)$. Then $p(j+1)=M+j+1$, so the stage of index $M$ is already excluded. It uses only the attaching spheres of the stages $m<M$ with $p\le m+2$. Write $m+1=(p-1)+r$. The sphere of stage $m$ has dimension $2(m+j+1)+1$, so its maps to $\Omega S^N$ represent elements of $\pi_k(S^N)$ with
+Let ${M=(p-1)(j+1)}$. Then ${p(j+1)=M+j+1}$, so the stage of index $M$ is already excluded. It uses only the attaching spheres of the stages ${m<M}$ with ${p\le m+2}$. Write ${m+1=(p-1)+r}$. The sphere of stage $m$ has dimension ${2(m+j+1)+1}$, so its maps to $\Omega S^N$ represent elements of $\pi_k(S^N)$ with
 
 $$
 k=2(m+j+2)=2(p+j+r),\qquad 0\le r\le (p-1)j.
 $$
 
-Suppose that each of these groups is trivial. A map $\varphi$ from the attaching sphere of such a stage to $\Omega S^N$ has its [class](Obstruction.lagda.md) in one of them, so $\varphi$ is merely constant. The stages therefore reach index $M$, which gives a contradiction. For $j=0$ the only candidate degree is $2p$.
+Suppose that each of these groups is trivial. A map $\varphi$ from the attaching sphere of such a stage to $\Omega S^N$ has its [class](Obstruction.lagda.md) in one of them, so $\varphi$ is merely constant. The stages therefore reach index $M$, which gives a contradiction. For ${j=0}$ the only candidate degree is $2p$.
 
 ```agda
 loopClass-contradiction : (N j n : ℕ) (prime : IsPrime (suc n)) (class : LoopClass N j n)

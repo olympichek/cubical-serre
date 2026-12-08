@@ -1,6 +1,6 @@
 # Doubling
 
-Several degree and dimension bounds involve `doubleℕ`. Doubling is monotone, bounds its argument from above, is additive, agrees with $m+m$, and produces even numbers. Hence $k\cdot 2j=2(kj)$.
+Several degree and dimension bounds involve `doubleℕ`. Doubling is monotone, bounds its argument from above, is additive, agrees with ${m+m}$, and produces even numbers. Hence ${k\cdot 2j=2(kj)}$.
 
 ```agda
 module Doubling where

@@ -1,6 +1,6 @@
 # The loop class of an even-dimensional sphere
 
-Let $a=2i+1$ and consider the sphere $S^{a+1}=\Sigma S^a$ of even dimension. Its loop space carries the [twisted class](TwistedClass.lagda.md) of degree $2a$ built from the generator of $H^a(S^a;\mathbb Z/p)$. The *p*th cup power of this class vanishes, and for an odd prime $p$ the class is detected by the [commutator map](Samelson.lagda.md) $S^{2a}\to\Omega S^{a+1}$. Together these facts form the [loop class](LoopClass.lagda.md) used in the argument for a general sphere.
+Let ${a=2i+1}$ and consider the sphere ${S^{a+1}=\Sigma S^a}$ of even dimension. Its loop space carries the [twisted class](TwistedClass.lagda.md) of degree $2a$ built from the generator of $H^a(S^a;\mathbb Z/p)$. The *p*th cup power of this class vanishes, and for an odd prime $p$ the class is detected by the [commutator map](Samelson.lagda.md) ${S^{2a}\to\Omega S^{a+1}}$. Together these facts form the [loop class](LoopClass.lagda.md) used in the argument for a general sphere.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -43,7 +43,7 @@ open PlusBis
 
 ## Degree bookkeeping
 
-The twisted class has degree $a+a$ in the library's indexing of cup products, while the general argument indexes the class by $2a$ computed with `doubleℕ`. The two agree, and doubles are even. [Doubling](Doubling.lagda.md) Transporting a cocycle along such an equality of degrees transports its cohomology class.
+The twisted class has degree ${a+a}$ in the library's indexing of cup products, while the general argument indexes the class by $2a$ computed with `doubleℕ`. The two agree, and doubles are even. [Doubling](Doubling.lagda.md) Transporting a cocycle along such an equality of degrees transports its cohomology class.
 
 ```agda
 private
@@ -61,7 +61,7 @@ private
 
 ## The class and its *p*th power
 
-Fix $i$ and a modulus $p=n+1$. The cocycle is the twisted class for the generator $u$ of $H^a(S^a;\mathbb Z/p)$, transported to degree $2a$. It vanishes on the constant loop. The square of $[u]$ lies in $H^{2a}(S^a)$, which is trivial, and $a$ is odd. These are the hypotheses under which the *p*th power of the twisted class is zero.
+Fix $i$ and a modulus ${p=n+1}$. The cocycle is the twisted class for the generator $u$ of $H^a(S^a;\mathbb Z/p)$, transported to degree $2a$. It vanishes on the constant loop. The square of $[u]$ lies in $H^{2a}(S^a)$, which is trivial, and $a$ is odd. These are the hypotheses under which the *p*th power of the twisted class is zero.
 
 ```agda
 module _ (i n : ℕ) (odd-prime : 2 < suc n) where
@@ -102,7 +102,7 @@ module _ (i n : ℕ) (odd-prime : 2 < suc n) where
 
 ## The detecting map
 
-The commutator factors through $S^a\wedge S^a$. We precompose with the equivalence $S^{2a}\simeq S^a\wedge S^a$, again adjusting the index of the sphere. Every point of the smash product is in the image of this equivalence. If the cocycle were null on the detecting sphere, it would therefore be null on the smash product, and in particular on every commutator.
+The commutator factors through ${S^a\wedge S^a}$. We precompose with the equivalence ${S^{2a}\simeq S^a\wedge S^a}$, again adjusting the index of the sphere. Every point of the smash product is in the image of this equivalence. If the cocycle were null on the detecting sphere, it would therefore be null on the smash product, and in particular on every commutator.
 
 ```agda
     smash : Type
@@ -136,7 +136,7 @@ The commutator factors through $S^a\wedge S^a$. We precompose with the equivalen
       ∙ subst-EM-0ₖ (sym e)
 ```
 
-The residue of $2$ modulo $p>2$ is nonzero, since $2$ is its own remainder. The [commutator calculation](Samelson.lagda.md) then shows that the cocycle is not null on the commutators. A vanishing class on the detecting sphere would give a mere null-homotopy, and the conclusion is the empty proposition.
+The residue of $2$ modulo ${p>2}$ is nonzero, since $2$ is its own remainder. The [commutator calculation](Samelson.lagda.md) then shows that the cocycle is not null on the commutators. A vanishing class on the detecting sphere would give a mere null-homotopy, and the conclusion is the empty proposition.
 
 ```agda
     two-nonzero : ¬ (reduce n 2 ≡ fzero)

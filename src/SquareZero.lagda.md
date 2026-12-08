@@ -1,6 +1,6 @@
 # Powers of a sum with a square-zero term
 
-Let $R$ be a ring, and let $x,y\in R$ commute with $x^2=0$. If $p\cdot 1_R=0$, then $(y+x)^p=y^p$. The [graded cup powers](GradedPower.lagda.md) use this in the total cohomology ring.
+Let $R$ be a ring, and let ${x,y\in R}$ commute with ${x^2=0}$. If ${p\cdot 1_R=0}$, then ${(y+x)^p=y^p}$. The [graded cup powers](GradedPower.lagda.md) use this in the total cohomology ring.
 
 ```agda
 module SquareZero where
@@ -10,7 +10,7 @@ open import Cubical.Data.Nat using (ℕ; zero; suc)
 open import Cubical.Algebra.Ring using (Ring; RingStr; module RingTheory)
 ```
 
-Write $n z$ for the sum of $n$ copies of $z$. Distributivity gives $(n z)v=n(zv)$, and $n z$ is multiplication of $z$ by the scalar $n\cdot 1$. These identities keep track of the coefficient of the mixed term.
+Write $n z$ for the sum of $n$ copies of $z$. Distributivity gives ${(n z)v=n(zv)}$, and $n z$ is multiplication of $z$ by the scalar ${n\cdot 1}$. These identities keep track of the coefficient of the mixed term.
 
 ```agda
 module SquareZero {ℓ} (R : Ring ℓ) where
@@ -38,7 +38,7 @@ module SquareZero {ℓ} (R : Ring ℓ) where
     ∙ sym (·DistL+ 1r (fromℕ (suc n)) x)
 ```
 
-Suppose $xy=yx$ and $x^2=0$. Multiplying a term $wx$ by $y+x$ gives $wyx$. Consequently, when we multiply the expansion of $(y+x)^n$ by $y+x$, each existing mixed term acquires another $y$, and the pure term $y^n$ contributes one more $y^n x$. This proves
+Suppose ${xy=yx}$ and ${x^2=0}$. Multiplying a term $wx$ by ${y+x}$ gives $wyx$. Consequently, when we multiply the expansion of ${(y+x)^n}$ by ${y+x}$, each existing mixed term acquires another $y$, and the pure term $y^n$ contributes one more $y^n x$. This proves
 
 $$
 (y+x)^{n+1}=y^{n+1}+(n+1)y^n x.

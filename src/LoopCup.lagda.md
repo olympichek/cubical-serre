@@ -23,7 +23,7 @@ open import Cubical.Cohomology.EilenbergMacLane.Groups.Unit
 
 ## Gluing over a suspension
 
-For a path $m:z\to w$, transport in the family of paths out of $b$ sends $q:b\to z$ to $q\mathbin{\cdot}m:b\to w$. Thus an equality $f(q)=g(q\mathbin{\cdot}m)$ for each $q$ gives the dependent path needed to glue $f$ to $g$ along $m$. Path induction reduces this to the right unit law for concatenation.
+For a path ${m:z\to w}$, transport in the family of paths out of $b$ sends ${q:b\to z}$ to ${q\mathbin{\cdot}m:b\to w}$. Thus an equality ${f(q)=g(q\mathbin{\cdot}m)}$ for each $q$ gives the dependent path needed to glue $f$ to $g$ along $m$. Path induction reduces this to the right unit law for concatenation.
 
 ```agda
 private
@@ -37,9 +37,9 @@ private
                   (λ f g h → funExt λ q → h q ∙ cong g (sym (rUnit q)))
 ```
 
-Take the base to be a suspension. Its north fibre $N$ consists of loops at the north pole, and its south fibre $S$ of paths from north to south. Along the meridian at $a:A$, the transition map is $t(a,q)=q\mathbin{\cdot}\mathop{\mathrm{merid}}(a)$. To glue classes $x$ on $N$ and $y$ on $S$, the required equality on $A\times N$ is $\mathop{\mathrm{pr}}\nolimits_2^{\ast}x=t^{\ast}y$.
+Take the base to be a suspension. Its north fibre $N$ consists of loops at the north pole, and its south fibre $S$ of paths from north to south. Along the meridian at $a:A$, the transition map is ${t(a,q)=q\mathbin{\cdot}\mathop{\mathrm{merid}}(a)}$. To glue classes $x$ on $N$ and $y$ on $S$, the required equality on ${A\times N}$ is ${\mathop{\mathrm{pr}}\nolimits_2^{\ast}x=t^{\ast}y}$.
 
-On cocycle representatives this equality gives a mere homotopy. The conclusion $x=0$ is a proposition, so we may use the homotopy to define `section` by suspension elimination. Shortening each path contracts the total space to the constant path at north. It follows that $x$ factors in cohomology through a point, whose positive-degree cohomology is zero.
+On cocycle representatives this equality gives a mere homotopy. The conclusion ${x=0}$ is a proposition, so we may use the homotopy to define `section` by suspension elimination. Shortening each path contracts the total space to the constant path at north. It follows that $x$ factors in cohomology through a point, whose positive-degree cohomology is zero.
 
 ```agda
 module _ {A : Type₀} {H : AbGroup ℓ-zero} (k : ℕ) where

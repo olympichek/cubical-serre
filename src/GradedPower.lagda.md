@@ -1,6 +1,6 @@
 # Cup powers of classes of even degree
 
-Let $R$ be a commutative ring and $x$ a class of degree $d$ with coefficients in $R$. Its *n*th cup power lies in $H^{nd}(X;R)$. If $d$ is even, $x^2=0$ and $p\cdot 1_R=0$, then $(y+x)^p=y^p$ for every class $y$ of degree $d$.
+Let $R$ be a commutative ring and $x$ a class of degree $d$ with coefficients in $R$. Its *n*th cup power lies in $H^{nd}(X;R)$. If $d$ is even, ${x^2=0}$ and ${p\cdot 1_R=0}$, then ${(y+x)^p=y^p}$ for every class $y$ of degree $d$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -28,9 +28,9 @@ import SquareZero
 open PlusBis
 ```
 
-The product $x^n\smile x$ has degree $nd+d$, written with the library's addition `+'`. The path `powerDegree` identifies this index with $(n+1)d$, so that `gradedPower` returns a class in the stated degree.
+The product ${x^n\smile x}$ has degree ${nd+d}$, written with the library's addition `+'`. The path `powerDegree` identifies this index with ${(n+1)d}$, so that `gradedPower` returns a class in the stated degree.
 
-Pullback acts on a representative $g:X\to K(R,n)$ by precomposition, and the cup product acts pointwise on two representatives. This gives naturality on representatives by reflexivity. Since equality of cohomology classes is a proposition, set-truncation elimination gives `cup-natural` on all classes. Induction then gives naturality of every cup power, with `substCommSlice` carrying the pullback across the change of degree.
+Pullback acts on a representative ${g:X\to K(R,n)}$ by precomposition, and the cup product acts pointwise on two representatives. This gives naturality on representatives by reflexivity. Since equality of cohomology classes is a proposition, set-truncation elimination gives `cup-natural` on all classes. Induction then gives naturality of every cup power, with `substCommSlice` carrying the pullback across the change of degree.
 
 ```agda
 powerDegree : (d n : ℕ) → (n · d) +' d ≡ suc n · d
@@ -77,7 +77,7 @@ Two descriptions of the same degree may differ by a path of natural numbers. Van
 
 ## Adding a class of square zero
 
-We now calculate in the total cohomology ring $H^{\ast}(X;R)=\bigoplus_k H^k(X;R)$, which puts all degrees in one ring, and apply the [square-zero calculation](SquareZero.lagda.md) there. The inclusion of degree $d$ sends a cup power to the ordinary power, and constant classes carry the scalar $p\cdot 1_R$. Two classes of even degree $d$ commute, since the sign in graded commutativity is $(-1)^{d\cdot d}=1$.
+We now calculate in the total cohomology ring ${H^{\ast}(X;R)=\bigoplus_k H^k(X;R)}$, which puts all degrees in one ring, and apply the [square-zero calculation](SquareZero.lagda.md) there. The inclusion of degree $d$ sends a cup power to the ordinary power, and constant classes carry the scalar ${p\cdot 1_R}$. Two classes of even degree $d$ commute, since the sign in graded commutativity is ${(-1)^{d\cdot d}=1}$.
 
 ```agda
 module _ {ℓ ℓ'} {R : CommRing ℓ} {X : Type ℓ'} where
@@ -114,7 +114,7 @@ module _ {ℓ ℓ'} {R : CommRing ℓ} {X : Type ℓ'} where
       ∙ cong (hom (d +' d)) (-ₕ^[ d · d ]-even (inl even) (y ⌣[ R ]C x))
 ```
 
-The hypothesis $x\smile x=0$ becomes $x^2=0$ in the total ring. We apply `translate` there and return to degree $pd$, whose inclusion in the direct sum is injective.
+The hypothesis ${x\smile x=0}$ becomes ${x^2=0}$ in the total ring. We apply `translate` there and return to degree $pd$, whose inclusion in the direct sum is injective.
 
 ```agda
   graded-translation : (d : ℕ) → isEvenT d → (p : ℕ)

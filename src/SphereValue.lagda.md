@@ -1,6 +1,6 @@
 # Evaluating a loop class on a sphere
 
-Let $b:\Omega Y\to K(G,m+1)$ be a cocycle that vanishes on the constant loop, and let $f:S^{m+1}\to\Omega Y$. We show that the class of $b\circ f^k$ is $k$ times the class of $b\circ f$, where $f^k$ is the pointwise $k$-fold power. No additivity of $b$ is assumed. With coefficients in $\mathbb Z/(n+1)$ this gives the value function used in the induction over the projective stages.
+Let ${b:\Omega Y\to K(G,m+1)}$ be a cocycle that vanishes on the constant loop, and let ${f:S^{m+1}\to\Omega Y}$. We show that the class of ${b\circ f^k}$ is $k$ times the class of ${b\circ f}$, where $f^k$ is the pointwise $k$-fold power. No additivity of $b$ is assumed. With coefficients in ${\mathbb Z/(n+1)}$ this gives the value function used in the induction over the projective stages.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -38,7 +38,7 @@ open import Residues using (residueRing; reduce; fromℕ-reduce)
 
 ## Pinch sums in an Eilenberg–MacLane space
 
-The pinch sum of two pointed maps $\alpha,\beta:S^{m+1}\to K(G,m+1)$ is their pointwise sum. To see this, pass through the equivalence $K(G,m+1)\simeq\Omega K(G,m+2)$. For loop-valued maps the pinch sum is the pointwise concatenation by `loopSphereSum`, and the inverse equivalence carries concatenation to addition. [Pinch sums of loop-valued maps](Extension.lagda.md)
+The pinch sum of two pointed maps ${\alpha,\beta:S^{m+1}\to K(G,m+1)}$ is their pointwise sum. To see this, pass through the equivalence ${K(G,m+1)\simeq\Omega K(G,m+2)}$. For loop-valued maps the pinch sum is the pointwise concatenation by `loopSphereSum`, and the inverse equivalence carries concatenation to addition. [Pinch sums of loop-valued maps](Extension.lagda.md)
 
 ```agda
 private
@@ -69,7 +69,7 @@ private
                      (Iso.ret (Iso-EM-ΩEM+1 {G = G} (suc m)) (fst β x)))
 ```
 
-The $k$-fold pinch sum of the identity of $S^{m+1}$ was used to represent the map of degree $k$. Precomposing a pointed $v:S^{m+1}\to K(G,m+1)$ with it gives the pointwise $k$-fold sum of $v$, by induction on $k$ and naturality of the pinch sum.
+The $k$-fold pinch sum of the identity of $S^{m+1}$ was used to represent the map of degree $k$. Precomposing a pointed ${v:S^{m+1}\to K(G,m+1)}$ with it gives the pointwise $k$-fold sum of $v$, by induction on $k$ and naturality of the pinch sum.
 
 ```agda
     multipleₖ : ℕ → EM G (suc m) → EM G (suc m)
@@ -96,7 +96,7 @@ The $k$-fold pinch sum of the identity of $S^{m+1}$ was used to represent the ma
 
 ## Powers of a loop-valued map
 
-Suppose every loop in $Y$ is merely equal to the constant loop. Then $f$ merely sends the base point of the sphere to the constant loop, which makes $f$ and $b\circ f$ pointed. The pointwise power $f^k$ is $f$ precomposed with the $k$-fold pinch sum of the identity, so the preceding calculation applies to $v=b\circ f$. The conclusion is an equality in a set, so the merely existing pointing may be used.
+Suppose every loop in $Y$ is merely equal to the constant loop. Then $f$ merely sends the base point of the sphere to the constant loop, which makes $f$ and ${b\circ f}$ pointed. The pointwise power $f^k$ is $f$ precomposed with the $k$-fold pinch sum of the identity, so the preceding calculation applies to ${v=b\circ f}$. The conclusion is an equality in a set, so the merely existing pointing may be used.
 
 ```agda
 module _ {ℓ} (Y : Pointed ℓ) (connected : (p : typ (Ω Y)) → ∥ p ≡ refl ∥₁)
@@ -119,7 +119,7 @@ module _ {ℓ} (Y : Pointed ℓ) (connected : (p : typ (Ω Y)) → ∥ p ≡ ref
 
 ## Values in a residue ring
 
-Take $G$ to be the additive group of $\mathbb Z/(n+1)$. The isomorphism $H^{m+1}(S^{m+1};G)\cong G$ assigns to $f$ the value of $b\circ f$. It is a group isomorphism, so it vanishes only on the zero class and takes a $k$-fold sum to $k$ times the value. The scalar $k$ is represented by its residue.
+Take $G$ to be the additive group of ${\mathbb Z/(n+1)}$. The isomorphism ${H^{m+1}(S^{m+1};G)\cong G}$ assigns to $f$ the value of ${b\circ f}$. It is a group isomorphism, so it vanishes only on the zero class and takes a $k$-fold sum to $k$ times the value. The scalar $k$ is represented by its residue.
 
 ```agda
 module Value (n : ℕ) {ℓ} (Y : Pointed ℓ) (connected : (p : typ (Ω Y)) → ∥ p ≡ refl ∥₁)

@@ -1,6 +1,6 @@
 # Homotopy groups of spheres are trivial or nontrivial
 
-Let $N\ge2$ and $k\ge1$. We decide whether $\pi_k(S^N)$ is trivial or merely contains a class distinct from the identity. The fundamental group of $S^N$ is trivial. For $k\ge2$ the library proves the [Serre finiteness theorem](https://github.com/agda/cubical/blob/master/Cubical/Homotopy/SerreFiniteness/Theorem.agda): the group $\pi_k(S^N)$ is finitely presented. Its underlying set is the type `π k` used here and its zero is `1π k`, so the [dichotomy for finitely presented groups](GroupDichotomy.lagda.md) applies as stated.
+Let ${N\ge2}$ and ${k\ge1}$. We decide whether $\pi_k(S^N)$ is trivial or merely contains a class distinct from the identity. The fundamental group of $S^N$ is trivial. For ${k\ge2}$ the library proves the [Serre finiteness theorem](https://github.com/agda/cubical/blob/master/Cubical/Homotopy/SerreFiniteness/Theorem.agda): the group $\pi_k(S^N)$ is finitely presented. Its underlying set is the type `π k` used here and its zero is `1π k`, so the [dichotomy for finitely presented groups](GroupDichotomy.lagda.md) applies as stated.
 
 ```agda
 module SphereGroups where

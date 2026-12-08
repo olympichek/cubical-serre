@@ -38,7 +38,7 @@ isPropTrivialOrNontrivial A = isProp⊎ isPropIsContr squash₁
   (λ c → PT.rec isProp⊥ (λ (x , ne) → ne (isContr→isProp c _ _)))
 ```
 
-The library writes $\mathbb Z/0$ for $\mathbb Z$. There $1\ne0$. The group $\mathbb Z/1$ is contractible, and in $\mathbb Z/(n+2)$ the residue of $1$ is not zero.
+The library writes $\mathbb Z/0$ for $\mathbb Z$. There ${1\ne0}$. The group $\mathbb Z/1$ is contractible, and in ${\mathbb Z/(n+2)}$ the residue of $1$ is not zero.
 
 ```agda
 cyclic : (n : ℕ) → TrivialOrNontrivial (ℤAbGroup/ n)

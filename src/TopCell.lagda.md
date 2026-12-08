@@ -1,6 +1,6 @@
 # Cohomology of the top cell
 
-The collapse map $c:\mathbb{CP}^{k+1}\to\Sigma S^{2k+1}$ sends the old stage $\mathbb{CP}^k$ to a point. We show that $c^{\ast}$ is injective on $H^{2k+2}$ for every coefficient group $G$. Thus a class that is nonzero on the sphere $S^{2k+2}$ stays nonzero on $\mathbb{CP}^{k+1}$. The proof rests on the vanishing of $H^d(\mathbb{CP}^k;G)$ for $d>2k$. [The collapse map](ProjectiveCell.lagda.md)
+The collapse map ${c:\mathbb{CP}^{k+1}\to\Sigma S^{2k+1}}$ sends the old stage $\mathbb{CP}^k$ to a point. We show that $c^{\ast}$ is injective on $H^{2k+2}$ for every coefficient group $G$. Thus a class that is nonzero on the sphere $S^{2k+2}$ stays nonzero on $\mathbb{CP}^{k+1}$. The proof rests on the vanishing of $H^d(\mathbb{CP}^k;G)$ for ${d>2k}$. [The collapse map](ProjectiveCell.lagda.md)
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -35,7 +35,7 @@ open import ProjectiveCell using (CP-elim; topCell)
 
 ## Paths in an Eilenberg–MacLane space
 
-Three elementary facts about paths are used below. A dependent path over $p$ in the family of paths ending at $z$ amounts to a factorization $\alpha=p\cdot\beta$. If $p^{-1}\cdot q$ is constant, then $q=p$. Finally, $K(G,d+1)$ is connected, so any two of its points are merely equal.
+Three elementary facts about paths are used below. A dependent path over $p$ in the family of paths ending at $z$ amounts to a factorization ${\alpha=p\cdot\beta}$. If ${p^{-1}\cdot q}$ is constant, then ${q=p}$. Finally, ${K(G,d+1)}$ is connected, so any two of its points are merely equal.
 
 ```agda
 private
@@ -63,7 +63,7 @@ private
         a b .fst)
 ```
 
-A loop $r$ at the base point of $K(G,d+1)$ corresponds to a point of $K(G,d)$. If that point is the base point, then $r$ is the constant loop.
+A loop $r$ at the base point of ${K(G,d+1)}$ corresponds to a point of ${K(G,d)}$. If that point is the base point, then $r$ is the constant loop.
 
 ```agda
     trivial-loop : (d : ℕ) (r : 0ₖ {G = G} (suc d) ≡ 0ₖ (suc d))
@@ -76,7 +76,7 @@ A loop $r$ at the base point of $K(G,d+1)$ corresponds to a point of $K(G,d)$. I
 
 ## Maps from a sphere into a path space
 
-Let $d>m+1$. A map from $S^{m+1}$ to loops at the base point of $K(G,d+1)$ gives a class in $H^d(S^{m+1};G)$, and this group is trivial. The map is therefore merely homotopic to the constant map at the constant loop. Since $K(G,d+1)$ is connected and the conclusion is a proposition, the same holds for loops at any point $a$.
+Let ${d>m+1}$. A map from $S^{m+1}$ to loops at the base point of ${K(G,d+1)}$ gives a class in $H^d(S^{m+1};G)$, and this group is trivial. The map is therefore merely homotopic to the constant map at the constant loop. Since ${K(G,d+1)}$ is connected and the conclusion is a proposition, the same holds for loops at any point $a$.
 
 ```agda
     sphere-vanish : (m d : ℕ) → suc m < d → isContr (coHom d G (S₊ (suc m)))
@@ -100,7 +100,7 @@ Let $d>m+1$. A map from $S^{m+1}$ to loops at the base point of $K(G,d+1)$ gives
             ∣ ΩEM+1→EM {G = G} d ∘ ψ ∣₂ (0ₕ d {G = G})))
 ```
 
-Now let $X\simeq S^{m+1}$ and let $\varphi$ be a family of paths from $a$ to $b$ indexed by $X$. Fix $u_0:X$. The loops $\varphi(u_0)^{-1}\cdot\varphi(u)$ at $b$ are merely constant by the preceding lemma, so $\varphi$ merely takes the single value $\varphi(u_0)$.
+Now let ${X\simeq S^{m+1}}$ and let $\varphi$ be a family of paths from $a$ to $b$ indexed by $X$. Fix $u_0:X$. The loops ${\varphi(u_0)^{-1}\cdot\varphi(u)}$ at $b$ are merely constant by the preceding lemma, so $\varphi$ merely takes the single value $\varphi(u_0)$.
 
 ```agda
     sphere-paths-const : {X : Type} (m d : ℕ) → suc m < d → (e : Iso X (S₊ (suc m)))
@@ -117,7 +117,7 @@ Now let $X\simeq S^{m+1}$ and let $\varphi$ be a family of paths from $a$ to $b$
 
 ## Vanishing above the dimension
 
-We prove that every map $f:\mathbb{CP}^k\to K(G,d)$ with $d>2k$ is merely null. The stage $\mathbb{CP}^0$ is the contractible space of based paths, and its image lies in a connected space. For the inductive step, the restriction of $f$ to $\mathbb{CP}^k$ is merely null. Composing a nullhomotopy with the images of the join segments gives a family $\theta$ of paths from the value $c$ at the centre of the new cell to the base point, indexed by the attaching sphere $S^{2k+1}$. Since $d>2k+2$, this family is merely constant. A constant family is exactly what the [induction principle for the new cell](ProjectiveCell.lagda.md) needs to extend the nullhomotopy.
+We prove that every map ${f:\mathbb{CP}^k\to K(G,d)}$ with ${d>2k}$ is merely null. The stage $\mathbb{CP}^0$ is the contractible space of based paths, and its image lies in a connected space. For the inductive step, the restriction of $f$ to $\mathbb{CP}^k$ is merely null. Composing a nullhomotopy with the images of the join segments gives a family $\theta$ of paths from the value $c$ at the centre of the new cell to the base point, indexed by the attaching sphere $S^{2k+1}$. Since ${d>2k+2}$, this family is merely constant. A constant family is exactly what the [induction principle for the new cell](ProjectiveCell.lagda.md) needs to extend the nullhomotopy.
 
 ```agda
 module _ (G : AbGroup ℓ-zero) where
@@ -150,7 +150,7 @@ module _ (G : AbGroup ℓ-zero) where
 
 ## Injectivity of the collapse
 
-Let $w:\Sigma S^{2k+1}\to K(G,2k+2)$ and suppose $w\circ c$ is null by a homotopy $H$. At the centre of the cell $H$ gives a path $\ell_0$ from $w(\mathrm{north})$ to the base point. On the old stage it gives a family $\lambda$ of paths from $w(\mathrm{south})$ to the base point, indexed by $\mathbb{CP}^k$. This family corresponds to a class in $H^{2k+1}(\mathbb{CP}^k;G)$, which vanishes. Thus $\lambda$ merely takes a single value $p_0$.
+Let ${w:\Sigma S^{2k+1}\to K(G,2k+2)}$ and suppose ${w\circ c}$ is null by a homotopy $H$. At the centre of the cell $H$ gives a path $\ell_0$ from $w(\mathrm{north})$ to the base point. On the old stage it gives a family $\lambda$ of paths from $w(\mathrm{south})$ to the base point, indexed by $\mathbb{CP}^k$. This family corresponds to a class in $H^{2k+1}(\mathbb{CP}^k;G)$, which vanishes. Thus $\lambda$ merely takes a single value $p_0$.
 
 Along the join segment of $u$, the homotopy $H$ is a dependent path from $\ell_0$ to $\lambda$ over the image of the meridian at $u$. Replacing $\lambda$ by $p_0$, these dependent paths assemble with $\ell_0$ and $p_0$ into a nullhomotopy of $w$ on the whole suspension.
 

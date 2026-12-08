@@ -1,6 +1,6 @@
 # The Gysin sequence of the tautological circle bundle
 
-Let $e\in H^2(\mathbb{CP}^{m+1};R)$ be the Euler class of the tautological circle bundle, with coefficients in a commutative ring $R$. We prove that $x\mapsto x\smile e$ is an equivalence from $H^d$ to $H^{d+2}$ whenever $d+2\leq 2m+2$. The upper bound comes from the dimension of the total space, $S^{2m+3}$.
+Let ${e\in H^2(\mathbb{CP}^{m+1};R)}$ be the Euler class of the tautological circle bundle, with coefficients in a commutative ring $R$. We prove that ${x\mapsto x\smile e}$ is an equivalence from $H^d$ to $H^{d+2}$ whenever ${d+2\leq 2m+2}$. The upper bound comes from the dimension of the total space, $S^{2m+3}$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -38,7 +38,7 @@ open import Projective
 
 ```
 
-The [projective-space construction](Projective.lagda.md) presents $\mathbb{CP}^{m+1}$ as a family over $K(\mathbb Z,2)$ whose fibre at the base point is $S^{2m+3}$. This sphere is simply connected. Connectedness of the base propagates this property to every fibre. The $1$-truncation of each fibre is therefore contractible. The $1$-truncation of the total space is equivalent to that of the base $K(\mathbb Z,2)$, and the latter truncation is contractible. This gives the simple connectivity required for the orientation below.
+The [projective-space construction](Projective.lagda.md) presents $\mathbb{CP}^{m+1}$ as a family over ${K(\mathbb Z,2)}$ whose fibre at the base point is $S^{2m+3}$. This sphere is simply connected. Connectedness of the base propagates this property to every fibre. The $1$-truncation of each fibre is therefore contractible. The $1$-truncation of the total space is equivalent to that of the base ${K(\mathbb Z,2)}$, and the latter truncation is contractible. This gives the simple connectivity required for the orientation below.
 
 ```agda
 CP-connected : (m : ℕ) → isConnected 3 (CP (suc m))
@@ -54,7 +54,7 @@ CP-connected m = isOfHLevelRetractFromIso 0 (Tr.truncOfΣIso 3)
 
 ```
 
-Consider a circle bundle $P$ over a simply connected pointed type $B$, and write $E=\sum_{b:B}P(b)$ for its total space. Identifying the fibre at the base point with $S^1$ identifies its suspension with $S^2$. The generator of $H^2(S^2;R)$ specifies the orientation there. Simple connectivity lets `genThom` extend this choice over $B$. The Gysin construction takes the resulting family of fibre classes to the Euler class $e\in H^2(B;R)$.
+Consider a circle bundle $P$ over a simply connected pointed type $B$, and write ${E=\sum_{b:B}P(b)}$ for its total space. Identifying the fibre at the base point with $S^1$ identifies its suspension with $S^2$. The generator of $H^2(S^2;R)$ specifies the orientation there. Simple connectivity lets `genThom` extend this choice over $B$. The Gysin construction takes the resulting family of fibre classes to the Euler class ${e\in H^2(B;R)}$.
 
 ```agda
 private
@@ -77,7 +77,7 @@ private
 
 ```
 
-If $E\simeq S^{2m+3}$, its cohomology vanishes in every degree strictly between $0$ and $2m+3$. The code expresses vanishing by contractibility of the type of cohomology classes, so each class in those degrees equals zero.
+If ${E\simeq S^{2m+3}}$, its cohomology vanishes in every degree strictly between $0$ and ${2m+3}$. The code expresses vanishing by contractibility of the type of cohomology classes, so each class in those degrees equals zero.
 
 ```agda
     private
@@ -94,7 +94,7 @@ The relevant segment of the Gysin sequence is
 
 $$H^{d+1}(E)\longrightarrow H^d(B)\xrightarrow{\mspace{3mu}(-)\smile e\mspace{3mu}}H^{d+2}(B)\longrightarrow H^{d+2}(E).$$
 
-When $d+2<2m+3$, both outer groups vanish. By exactness, a class in the kernel of cup with $e$ comes from $H^{d+1}(E)$ and hence is zero. Every class in $H^{d+2}(B)$ maps to zero on $E$, so exactness also supplies a preimage. These are the injectivity and surjectivity proofs in `eulerStep`.
+When ${d+2<2m+3}$, both outer groups vanish. By exactness, a class in the kernel of cup with $e$ comes from $H^{d+1}(E)$ and hence is zero. Every class in $H^{d+2}(B)$ maps to zero on $E$, so exactness also supplies a preimage. These are the injectivity and surjectivity proofs in `eulerStep`.
 
 ```agda
     eulerStep : (d : ℕ) → 2 + d < 3 + doubleℕ m → H d ≃ H (2 + d)
@@ -121,7 +121,7 @@ When $d+2<2m+3$, both outer groups vanish. By exactness, a class in the kernel o
 
 ```
 
-The cup product lands in degree $d+2$, while `eulerStep` gives its target as $2+d$. The Gysin construction already transports along a proof that these degrees agree. Since natural numbers form a set, any other proof of this equality gives the same transport.
+The cup product lands in degree ${d+2}$, while `eulerStep` gives its target as ${2+d}$. The Gysin construction already transports along a proof that these degrees agree. Since natural numbers form a set, any other proof of this equality gives the same transport.
 
 ```agda
     eulerStep-cup : (d : ℕ) (bound : 2 + d < 3 + doubleℕ m) (x : H d)
@@ -132,7 +132,7 @@ The cup product lands in degree $d+2$, while `eulerStep` gives its target as $2+
 
 ```
 
-For $B=\mathbb{CP}^{m+1}$, the circle bundle assigns to $b$ the paths from its image in $K(\mathbb Z,2)$ to the base point. Its total space is precisely the fibre of the projection $B\to K(\mathbb Z,2)$ there. Thus `sphereFiberIso` supplies the sphere needed above.
+For ${B=\mathbb{CP}^{m+1}}$, the circle bundle assigns to $b$ the paths from its image in ${K(\mathbb Z,2)}$ to the base point. Its total space is precisely the fibre of the projection ${B\to K(\mathbb Z,2)}$ there. Thus `sphereFiberIso` supplies the sphere needed above.
 
 ```agda
 module ProjectiveGysin (m : ℕ) (R : CommRing ℓ-zero) where

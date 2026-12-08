@@ -1,6 +1,6 @@
 # Residue rings and prime fields
 
-For a positive modulus $m=n+1$, `Fin (suc n)` represents the residue classes by the numbers $0,\ldots,m-1$. We equip this type with its commutative ring structure and construct an inverse for each nonzero class when $m$ is prime.
+For a positive modulus ${m=n+1}$, `Fin (suc n)` represents the residue classes by the numbers ${0,\ldots,m-1}$. We equip this type with its commutative ring structure and construct an inverse for each nonzero class when $m$ is prime.
 
 ```agda
 module Residues where
@@ -77,7 +77,7 @@ module _ (n : ℕ) where
     mul-assoc mul-unit mul-add (λ x y → cong (reduce n) (·-comm (fst x) (fst y)))
 ```
 
-Now write $p=n+1$ and assume $p$ is prime. A nonzero residue has a representative $0<a<p$, so $\gcd(a,p)=1$. Bézout’s identity on natural numbers has two forms, $1+tp=sa$ and $1+sa=tp$. Reduction modulo $p$ gives $s$ as the inverse of $a$ in the first case and $-s$ in the second. The inequality $1<p$ also makes the residues of $0$ and $1$ distinct. [Coprimality below a prime](Primes.lagda.md)
+Now write ${p=n+1}$ and assume $p$ is prime. A nonzero residue has a representative ${0<a<p}$, so ${\gcd(a,p)=1}$. Bézout’s identity on natural numbers has two forms, ${1+tp=sa}$ and ${1+sa=tp}$. Reduction modulo $p$ gives $s$ as the inverse of $a$ in the first case and ${-s}$ in the second. The inequality ${1<p}$ also makes the residues of $0$ and $1$ distinct. [Coprimality below a prime](Primes.lagda.md)
 
 ```agda
 module _ (n : ℕ) (prime : IsPrime (suc n)) where

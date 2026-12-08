@@ -1,6 +1,6 @@
 # Extending a loop-valued map over a projective cell
 
-Let $Y$ be a pointed type and $g:\mathbb{CP}^n\to\Omega Y$. To extend a map from $\mathbb{CP}^n$ over the next cell, its restriction to the attaching sphere $S^{2n+1}$ must be nullhomotopic. We use a projective power map $\psi_q$ to modify $g$ so that this restriction cancels. The same modification has a computable effect on lower cells, which [the stages](Tower.lagda.md) use to track a class through successive extensions.
+Let $Y$ be a pointed type and ${g:\mathbb{CP}^n\to\Omega Y}$. To extend a map from $\mathbb{CP}^n$ over the next cell, its restriction to the attaching sphere $S^{2n+1}$ must be nullhomotopic. We use a projective power map $\psi_q$ to modify $g$ so that this restriction cancels. The same modification has a computable effect on lower cells, which [the stages](Tower.lagda.md) use to track a class through successive extensions.
 
 ```agda
 module Extension where
@@ -32,7 +32,7 @@ loopPower (suc d) p = p ∙ loopPower d p
 
 ## The action of degree on loops
 
-There are two ways to combine pointed maps $f,g:S^{n+1}\to\Omega Y$. Pinching the sphere gives their sum `∙Π`, while concatenating the two loops at each point gives their pointwise product. To identify these operations, form the pinch sum of $(f,1)$ and $(1,g)$ in $\Omega Y\times\Omega Y$, where $1$ is the constant loop. Its two projections are $f$ and $g$ by the unit laws. Postcomposing with concatenation therefore gives the pointwise product, and naturality of the pinch sum identifies it with the original sum.
+There are two ways to combine pointed maps ${f,g:S^{n+1}\to\Omega Y}$. Pinching the sphere gives their sum `∙Π`, while concatenating the two loops at each point gives their pointwise product. To identify these operations, form the pinch sum of ${(f,1)}$ and ${(1,g)}$ in ${\Omega Y\times\Omega Y}$, where $1$ is the constant loop. Its two projections are $f$ and $g$ by the unit laws. Postcomposing with concatenation therefore gives the pointwise product, and naturality of the pinch sum identifies it with the original sum.
 
 ```agda
 loopSphereSum : ∀ {ℓ} (n : ℕ) {Y : Pointed ℓ}
@@ -71,7 +71,7 @@ loopSphereSum n {Y} f g =
 
 ```
 
-The $d$-fold pinch sum of the identity is a sphere self-map of degree $d$, since degree takes pinch sums to sums of integers. Postcomposing this representative with a pointed $f:S^{n+1}\to\Omega Y$ gives the $d$-fold pointwise power of $f$. Degree classifies sphere self-maps up to homotopy, so every self-map $s$ of degree $d$ has the same effect. The equality of set-truncated maps yields a merely existing homotopy $f\circ s\simeq f^d$ in `degreeAction`.
+The $d$-fold pinch sum of the identity is a sphere self-map of degree $d$, since degree takes pinch sums to sums of integers. Postcomposing this representative with a pointed ${f:S^{n+1}\to\Omega Y}$ gives the $d$-fold pointwise power of $f$. Degree classifies sphere self-maps up to homotopy, so every self-map $s$ of degree $d$ has the same effect. The equality of set-truncated maps yields a merely existing homotopy ${f\circ s\simeq f^d}$ in `degreeAction`.
 
 ```agda
 sphereMultiple : (n d : ℕ) → S₊∙ (suc n) →∙ S₊∙ (suc n)
@@ -130,7 +130,7 @@ loopDegreeAction {Y = Y} connected n d e s f deg = PT.rec PT.squash₁ step
 
 ## Cancelling the attaching map
 
-Write $a:S^{2n+1}\to\mathbb{CP}^n$ for the attaching map and $s$ for the lift of $\psi_q$ to the sphere. The square $\psi_q\circ a=a\circ s$ makes $(g\circ\psi_q)\circ a$ homotopic to $(g\circ a)^d$ when $s$ has degree $d$. Thus the pointwise product $g^d\cdot(g\circ\psi_q)^{-1}$ restricts to a loop followed by its inverse. The resulting nullhomotopy is exactly the input to the [extension over a projective cell](Projective.lagda.md). The extended map restricts to this product by construction. The construction applies to every $\Omega Y$ whose loops are merely constant.
+Write ${a:S^{2n+1}\to\mathbb{CP}^n}$ for the attaching map and $s$ for the lift of $\psi_q$ to the sphere. The square ${\psi_q\circ a=a\circ s}$ makes ${(g\circ\psi_q)\circ a}$ homotopic to ${(g\circ a)^d}$ when $s$ has degree $d$. Thus the pointwise product ${g^d\cdot(g\circ\psi_q)^{-1}}$ restricts to a loop followed by its inverse. The resulting nullhomotopy is exactly the input to the [extension over a projective cell](Projective.lagda.md). The extended map restricts to this product by construction. The construction applies to every $\Omega Y$ whose loops are merely constant.
 
 ```agda
 cellExtension : ∀ {ℓ} {Y : Pointed ℓ} → ((p : typ (Ω Y)) → ∥ p ≡ refl ∥₁)
@@ -152,7 +152,7 @@ cellExtension {Y = Y} connected n q d g deg = PT.map build
                      (cong sym (funExt⁻ eq u)) ∙ rCancel _)) , refl
 ```
 
-On a lower cell the product used in the extension combines powers of a single loop $u$. Its restriction $u^{k+q}\cdot(u^q)^{-1}$ reduces to $u^k$ by the following law for powers of loops.
+On a lower cell the product used in the extension combines powers of a single loop $u$. Its restriction ${u^{k+q}\cdot(u^q)^{-1}}$ reduces to $u^k$ by the following law for powers of loops.
 
 ```agda
 loopPowerAdd : ∀ {ℓ} {Y : Type ℓ} {y : Y} (k q : ℕ) (p : y ≡ y)
@@ -161,7 +161,7 @@ loopPowerAdd zero q p = lUnit _
 loopPowerAdd (suc k) q p = cong (p ∙_) (loopPowerAdd k q p) ∙ assoc _ _ _
 ```
 
-On the projective line $\mathbb{CP}^1\simeq S^2$ the power map $\psi_q$ is the suspension of the circle map that winds the generating loop $q$ times. Increasing $q$ by one adds the identity under the pinch sum, so this circle map has degree $q$. [The degree on every attaching sphere](JoinDegree.lagda.md) starts from this calculation.
+On the projective line ${\mathbb{CP}^1\simeq S^2}$ the power map $\psi_q$ is the suspension of the circle map that winds the generating loop $q$ times. Increasing $q$ by one adds the identity under the pinch sum, so this circle map has degree $q$. [The degree on every attaching sphere](JoinDegree.lagda.md) starts from this calculation.
 
 ```agda
 circlePowerDegree : (q : ℕ) → degree 1 (circlePower q) ≡ pos q

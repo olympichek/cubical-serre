@@ -1,6 +1,6 @@
 # Nonzero cup powers on projective space
 
-Let $F$ be a field and let $z\in H^{2j}(\mathbb{CP}^{m+1};F)$ be nonzero. We show that $z^k\neq 0$ whenever $kj\leq m+1$. The [Gysin equivalence](ProjectiveGysin.lagda.md), applied $j$ times, writes $z$ as a nonzero scalar multiple of the *j*th power of the Euler class. The powers are the [graded cup powers](GradedPower.lagda.md).
+Let $F$ be a field and let ${z\in H^{2j}(\mathbb{CP}^{m+1};F)}$ be nonzero. We show that ${z^k\neq 0}$ whenever ${kj\leq m+1}$. The [Gysin equivalence](ProjectiveGysin.lagda.md), applied $j$ times, writes $z$ as a nonzero scalar multiple of the *j*th power of the Euler class. The powers are the [graded cup powers](GradedPower.lagda.md).
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -34,7 +34,7 @@ open PlusBis
 
 ## The degree bound
 
-Since $k\cdot 2j=2(kj)$ and [doubling](Doubling.lagda.md) is monotone, a bound $kj\leq m+1$ on the exponent gives the bound $k\cdot 2j<2m+3$ on the degree of the *k*th power.
+Since ${k\cdot 2j=2(kj)}$ and [doubling](Doubling.lagda.md) is monotone, a bound ${kj\leq m+1}$ on the exponent gives the bound ${k\cdot 2j<2m+3}$ on the degree of the *k*th power.
 
 ```agda
 degreeBound : (m j k : ℕ) → k · j ≤ suc m → k · doubleℕ j < 3 + doubleℕ m
@@ -44,7 +44,7 @@ degreeBound m j k le = subst (_< 3 + doubleℕ m) (sym (mul-double k j))
 
 ## Cancelling the Euler class
 
-Write $B=\mathbb{CP}^{m+1}$ and $H^d=H^d(B;F)$. The map `scalar` assigns to $a\in F$ its constant class in $H^0$, and reindexing along an equality of degrees preserves the zero class in both directions. Cup product on the left commutes with such a reindexing of the right factor.
+Write ${B=\mathbb{CP}^{m+1}}$ and ${H^d=H^d(B;F)}$. The map `scalar` assigns to ${a\in F}$ its constant class in $H^0$, and reindexing along an equality of degrees preserves the zero class in both directions. Cup product on the left commutes with such a reindexing of the right factor.
 
 ```agda
 module GradedProjectivePowers (m : ℕ) (F : Field ℓ-zero) where
@@ -78,7 +78,7 @@ module GradedProjectivePowers (m : ℕ) (F : Field ℓ-zero) where
            ∙ sym (transportRefl (y ⌣[ R ]C w)))
 ```
 
-Suppose $y\smile e=0$ and $d+2\leq 2m+2$, where $y\in H^d$ and $e$ is the Euler class. The Gysin equivalence takes both $y$ and $0$ to the same class in $H^{d+2}$. Applying its inverse gives $y=0$.
+Suppose ${y\smile e=0}$ and ${d+2\leq 2m+2}$, where ${y\in H^d}$ and $e$ is the Euler class. The Gysin equivalence takes both $y$ and $0$ to the same class in $H^{d+2}$. Applying its inverse gives ${y=0}$.
 
 ```agda
     cancelEuler : (d : ℕ) (bound : 2 + d < 3 + doubleℕ m) (x : H d)
@@ -95,9 +95,9 @@ Suppose $y\smile e=0$ and $d+2\leq 2m+2$, where $y\in H^d$ and $e$ is the Euler 
 
 ## Cancelling a class of degree $2j$
 
-Let $z\in H^{2j}$ be nonzero and let $y\in H^d$ with $2j+d\leq 2m+2$. We prove that $y\smile z=0$ implies $y=0$ by induction on $j$.
+Let ${z\in H^{2j}}$ be nonzero and let ${y\in H^d}$ with ${2j+d\leq 2m+2}$. We prove that ${y\smile z=0}$ implies ${y=0}$ by induction on $j$.
 
-For $j=0$ the class $z$ is the constant class of a scalar $a$, since $B$ is connected. If $a$ were zero, $z$ would be zero, so the field supplies an inverse $b$. Multiplying $y\smile a=0$ on the right by $b$ recovers $y$, since $a\smile b=1$ as constant classes.
+For ${j=0}$ the class $z$ is the constant class of a scalar $a$, since $B$ is connected. If $a$ were zero, $z$ would be zero, so the field supplies an inverse $b$. Multiplying ${y\smile a=0}$ on the right by $b$ recovers $y$, since ${a\smile b=1}$ as constant classes.
 
 ```agda
     cancel : (j : ℕ) (z : H (doubleℕ j)) → ¬ z ≡ 0ₕ (doubleℕ j)
@@ -126,7 +126,7 @@ For $j=0$ the class $z$ is the constant class of a scalar $a$, since $B$ is conn
       ya=0 = cong (λ w → y ⌣[ R ]C w) a=z ∙ yz=0
 ```
 
-For the step, let $z\in H^{2j+2}$. The Gysin equivalence $H^{2j}\to H^{2j+2}$ is surjective, so $z=z'\smile e$ for some $z'\in H^{2j}$. If $z'$ were zero, $z$ would be zero. Associativity turns $y\smile z=0$ into $(y\smile z')\smile e=0$. Cancelling $e$ gives $y\smile z'=0$, and the induction hypothesis gives $y=0$. The degree bound for $z$ implies the bounds needed for the Gysin equivalence, for cancelling $e$ in degree $d+2j$, and for the induction hypothesis.
+For the step, let ${z\in H^{2j+2}}$. The Gysin equivalence ${H^{2j}\to H^{2j+2}}$ is surjective, so ${z=z'\smile e}$ for some ${z'\in H^{2j}}$. If $z'$ were zero, $z$ would be zero. Associativity turns ${y\smile z=0}$ into ${(y\smile z')\smile e=0}$. Cancelling $e$ gives ${y\smile z'=0}$, and the induction hypothesis gives ${y=0}$. The degree bound for $z$ implies the bounds needed for the Gysin equivalence, for cancelling $e$ in degree ${d+2j}$, and for the induction hypothesis.
 
 ```agda
     cancel (suc j) z nonzero d bound y yz=0 =
@@ -162,7 +162,7 @@ For the step, let $z\in H^{2j+2}$. The Gysin equivalence $H^{2j}\to H^{2j+2}$ is
 
 ## Powers
 
-The zeroth power is the unit in $H^0$. Evaluating it at the base point gives $1\in F$, which is distinct from zero. For the induction step, if $z^{k+1}=z^k\smile z$ were zero, `cancel` would give $z^k=0$. The bound $(k+1)j\leq m+1$ ensures that this cancellation takes place in degree $2(k+1)j\leq 2m+2$, and it implies the bound $kj\le m+1$ for the smaller power.
+The zeroth power is the unit in $H^0$. Evaluating it at the base point gives ${1\in F}$, which is distinct from zero. For the induction step, if ${z^{k+1}=z^k\smile z}$ were zero, `cancel` would give ${z^k=0}$. The bound ${(k+1)j\leq m+1}$ ensures that this cancellation takes place in degree ${2(k+1)j\leq 2m+2}$, and it implies the bound ${kj\le m+1}$ for the smaller power.
 
 ```agda
   powerNonzero : (j : ℕ) (z : H (doubleℕ j)) → ¬ z ≡ 0ₕ (doubleℕ j)

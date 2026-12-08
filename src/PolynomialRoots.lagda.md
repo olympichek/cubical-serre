@@ -1,6 +1,6 @@
 # Finding a nonroot over a prime field
 
-Given a prime $p$ and an exponent $1<d<p$, we seek a natural number $q$ such that $q^d\not\equiv q\pmod p$. The proof finds a nonroot of the monic polynomial $X^d-X$ among the $d+1$ distinct residues $0,\ldots,d$. The intermediate root bound works over any field with decidable equality.
+Given a prime $p$ and an exponent ${1<d<p}$, we seek a natural number $q$ such that ${q^d\not\equiv q\pmod p}$. The proof finds a nonroot of the monic polynomial ${X^d-X}$ among the ${d+1}$ distinct residues ${0,\ldots,d}$. The intermediate root bound works over any field with decidable equality.
 
 ```agda
 module PolynomialRoots where
@@ -34,7 +34,7 @@ module _ {ℓ} (F : Field ℓ) where
     open FieldStr (snd F) using (hasInverse; 0≢1)
 ```
 
-A monic polynomial of degree zero is the constant $1$. A monic polynomial of degree $d+1$ is stored as a pair $(a,P)$ representing $a+XP(X)$, where $P$ is monic of degree $d$. This representation fixes the leading coefficient and gives Horner’s rule for `eval`.
+A monic polynomial of degree zero is the constant $1$. A monic polynomial of degree ${d+1}$ is stored as a pair ${(a,P)}$ representing ${a+XP(X)}$, where $P$ is monic of degree $d$. This representation fixes the leading coefficient and gives Horner’s rule for `eval`.
 
 ```agda
     Monic : ℕ → Type ℓ
@@ -50,7 +50,7 @@ For a point $z$ and a monic polynomial $P$ of positive degree, `quotient` constr
 
 $$P(x)=P(z)+Q(x)(x-z).$$
 
-To see the recursive step, write $P(X)=a+XT(X)$. If $T(x)-T(z)=U(x)(x-z)$, then $P(x)-P(z)=(T(z)+xU(x))(x-z)$. Thus the next quotient has constant coefficient $T(z)$ and tail $U$.
+To see the recursive step, write ${P(X)=a+XT(X)}$. If ${T(x)-T(z)=U(x)(x-z)}$, then ${P(x)-P(z)=(T(z)+xU(x))(x-z)}$. Thus the next quotient has constant coefficient $T(z)$ and tail $U$.
 
 ```agda
     quotient : (d : ℕ) → Monic (suc d) → K → Monic d
@@ -68,7 +68,7 @@ To see the recursive step, write $P(X)=a+XT(X)$. If $T(x)-T(z)=U(x)(x-z)$, then 
       rearrange a x z v w = solve! R
 ```
 
-For a monic polynomial of degree $d$ and $d+1$ distinct field elements, `find-nonroot` returns the index of a nonroot. At degree zero any point works since $1\ne 0$. Otherwise, test the first point $z$. If $P(z)=0$, apply the induction hypothesis to the quotient $Q$ on the remaining points. It gives an $x$ with $Q(x)\ne 0$ and $x\ne z$. Since $x-z$ is invertible, $P(x)=Q(x)(x-z)$ is nonzero as well.
+For a monic polynomial of degree $d$ and ${d+1}$ distinct field elements, `find-nonroot` returns the index of a nonroot. At degree zero any point works since ${1\ne 0}$. Otherwise, test the first point $z$. If ${P(z)=0}$, apply the induction hypothesis to the quotient $Q$ on the remaining points. It gives an $x$ with ${Q(x)\ne 0}$ and ${x\ne z}$. Since ${x-z}$ is invertible, ${P(x)=Q(x)(x-z)}$ is nonzero as well.
 
 ```agda
     find-nonroot : (dec : Discrete K) (d : ℕ) (P : Monic d)
@@ -92,7 +92,7 @@ For a monic polynomial of degree $d$ and $d+1$ distinct field elements, `find-no
       apart eq = D.snotz (inj (equalByDifference x z eq))
 ```
 
-For $d=m+2$, the coefficients $(0,-1,X^m)$ in this representation give $0+X(-1+X\cdot X^m)=X^d-X$. At the point selected by `find-nonroot`, equality $x^d=x$ would make that value zero.
+For ${d=m+2}$, the coefficients ${(0,-1,X^m)}$ in this representation give ${0+X(-1+X\cdot X^m)=X^d-X}$. At the point selected by `find-nonroot`, equality ${x^d=x}$ would make that value zero.
 
 ```agda
     monomial : (d : ℕ) → Monic d
@@ -117,7 +117,7 @@ For $d=m+2$, the coefficients $(0,-1,X^m)$ in this representation give $0+X(-1+X
     simplify x w = solve! R
 ```
 
-In the [prime field](Residues.lagda.md) with $p=n+1$ elements, $d<p$ ensures that $0,\ldots,d$ are distinct representatives. Taking the natural-number index of the selected point gives $q$. The lemma `reduce-power` identifies the reduction of $q^d$ with the *d*th power computed in the field, so the same $q$ witnesses the required incongruence.
+In the [prime field](Residues.lagda.md) with ${p=n+1}$ elements, ${d<p}$ ensures that ${0,\ldots,d}$ are distinct representatives. Taking the natural-number index of the selected point gives $q$. The lemma `reduce-power` identifies the reduction of $q^d$ with the *d*th power computed in the field, so the same $q$ witnesses the required incongruence.
 
 ```agda
 module _ (n : ℕ) (prime : IsPrime (suc n)) where

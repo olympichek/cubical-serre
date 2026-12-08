@@ -1,6 +1,6 @@
 # The Hopf fibration on higher homotopy groups
 
-The Hopf projection $S^3 \to S^2$ induces an isomorphism $\pi_k(S^3) \cong \pi_k(S^2)$ for every $k \ge 3$. We use the pointed projection from the total space of the circle bundle over $\mathop{\mathrm{Susp}}(S^1)$. Its fiber over the north pole is $S^1$ with its usual base point.
+The Hopf projection ${S^3 \to S^2}$ induces an isomorphism ${\pi_k(S^3) \cong \pi_k(S^2)}$ for every ${k \ge 3}$. We use the pointed projection from the total space of the circle bundle over $\mathop{\mathrm{Susp}}(S^1)$. Its fiber over the north pole is $S^1$ with its usual base point.
 
 ```agda
 module Hopf where
@@ -38,7 +38,7 @@ private
 
 ```
 
-The circle is a $1$-type, so the equality between the constant loop and itself is a proposition. Reflexivity inhabits it, making $\Omega^2 S^1$ contractible. Every further loop space of a contractible type is contractible as well. The homotopy group $\pi_j$ is the set truncation of the $j$-fold loop space, so identifying the fiber of the projection with the circle gives $\pi_j(\mathrm{fiber})=0$ for all $j\ge 2$.
+The circle is a $1$-type, so the equality between the constant loop and itself is a proposition. Reflexivity inhabits it, making $\Omega^2 S^1$ contractible. Every further loop space of a contractible type is contractible as well. The homotopy group $\pi_j$ is the set truncation of the $j$-fold loop space, so identifying the fiber of the projection with the circle gives ${\pi_j(\mathrm{fiber})=0}$ for all ${j\ge 2}$.
 
 ```agda
   circle-loops : (n : ℕ) → isContr (fst ((Ω^ (2 + n)) (S¹ , base)))
@@ -58,7 +58,7 @@ $$
 \pi_k(S^1) \longrightarrow \pi_k(E) \longrightarrow \pi_k(S^2) \longrightarrow \pi_{k-1}(S^1).
 $$
 
-For $k=3+n$ the two outer groups are trivial. Exactness then gives both injectivity and surjectivity of the middle homomorphism, which `SES→isEquiv` packages as an equivalence. In the library's indexing, `πGr (2 + n)` denotes the group in degree $3+n$.
+For ${k=3+n}$ the two outer groups are trivial. Exactness then gives both injectivity and surjectivity of the middle homomorphism, which `SES→isEquiv` packages as an equivalence. In the library's indexing, `πGr (2 + n)` denotes the group in degree ${3+n}$.
 
 ```agda
   projection-equiv : (n : ℕ) → GroupEquiv (πGr (2 + n) total∙) (πGr (2 + n) (S₊∙ 2))
@@ -71,7 +71,7 @@ For $k=3+n$ the two outer groups are trivial. Exactness then gives both injectiv
 
 ```
 
-The pointed identifications $S^3 \simeq E$ and $\mathop{\mathrm{Susp}}(S^1) \simeq S^2$ put this equivalence in the desired sphere models. Its forward map carries the identity to the identity. If the image of $x$ were the identity, injectivity would therefore give $x=1$, contradicting the given witness.
+The pointed identifications ${S^3 \simeq E}$ and ${\mathop{\mathrm{Susp}}(S^1) \simeq S^2}$ put this equivalence in the desired sphere models. Its forward map carries the identity to the identity. If the image of $x$ were the identity, injectivity would therefore give ${x=1}$, contradicting the given witness.
 
 ```agda
 πS³≃πS² : (n : ℕ) → GroupEquiv (πGr (2 + n) (S₊∙ 3)) (πGr (2 + n) S²∙)

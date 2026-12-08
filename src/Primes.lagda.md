@@ -1,6 +1,6 @@
 # A prime above any bound
 
-For each $n$, Euclid’s argument gives a prime divisor of $n!+1$ larger than $n$. The result `primeAbove` returns the prime together with proofs of primality and of the bound. Here `IsPrime` says that $p>1$ and that no integer strictly between $1$ and $p$ divides $p$.
+For each $n$, Euclid’s argument gives a prime divisor of ${n!+1}$ larger than $n$. The result `primeAbove` returns the prime together with proofs of primality and of the bound. Here `IsPrime` says that ${p>1}$ and that no integer strictly between $1$ and $p$ divides $p$.
 
 ```agda
 module Primes where
@@ -20,7 +20,7 @@ IsPrime : ℕ → Type₀
 IsPrime p = (1 < p) × ((d : ℕ) → 1 < d → d < p → ¬ (d ∣ p))
 ```
 
-If $0<a<p$, every common divisor of $a$ and $p$ is $1$. Indeed, a divisor of a positive number is positive and at most that number. Thus a common divisor greater than $1$ would be a divisor of $p$ strictly between $1$ and $p$. This gives the greatest common divisor in the form needed for Bézout’s identity.
+If ${0<a<p}$, every common divisor of $a$ and $p$ is $1$. Indeed, a divisor of a positive number is positive and at most that number. Thus a common divisor greater than $1$ would be a divisor of $p$ strictly between $1$ and $p$. This gives the greatest common divisor in the form needed for Bézout’s identity.
 
 ```agda
 coprime-below-prime : {a p : ℕ} → IsPrime p → 0 < a → a < p → isGCD a p 1
@@ -35,7 +35,7 @@ coprime-below-prime {a} {p} prime positive below =
             (≤<-trans (m∣n→m≤n (λ a≡0 → <→≢ positive (sym a≡0)) d∣a) below) d∣p)
 ```
 
-Every positive $d\le n$ divides $n!$. In the induction step, either $d$ divides the previous factorial or $d$ is the new factor itself.
+Every positive ${d\le n}$ divides $n!$. In the induction step, either $d$ divides the previous factorial or $d$ is the new factor itself.
 
 ```agda
 private
@@ -51,7 +51,7 @@ private
   ... | inr equal = ∣-trans (∣-refl equal) (∣-left (n !))
 ```
 
-To find a prime factor of $n>1$, take the least divisor $p>1$ of $n$. Divisibility is decidable, and $n$ itself supplies a divisor, so `Minimal.→Least` yields such a $p$. A proper divisor of $p$ greater than $1$ would also divide $n$, contradicting minimality.
+To find a prime factor of ${n>1}$, take the least divisor ${p>1}$ of $n$. Divisibility is decidable, and $n$ itself supplies a divisor, so `Minimal.→Least` yields such a $p$. A proper divisor of $p$ greater than $1$ would also divide $n$, contradicting minimality.
 
 ```agda
   prime-factor : (n : ℕ) → 1 < n → Σ[ p ∈ ℕ ] (IsPrime p × (p ∣ n))
@@ -64,7 +64,7 @@ To find a prime factor of $n>1$, take the least divisor $p>1$ of $n$. Divisibili
       least d (<→<ᵗ small-d) (large-d , ∣-trans d∣p p∣n)
 ```
 
-Apply this construction to $n!+1$, which is greater than $1$ even when $n=0$. If its prime factor $p$ were at most $n$, it would divide both $n!$ and $n!+1$, hence their difference $1$. Since $p>1$, the comparison must give $n<p$.
+Apply this construction to ${n!+1}$, which is greater than $1$ even when ${n=0}$. If its prime factor $p$ were at most $n$, it would divide both $n!$ and ${n!+1}$, hence their difference $1$. Since ${p>1}$, the comparison must give ${n<p}$.
 
 ```agda
 primeAbove : (n : ℕ) → Σ[ p ∈ ℕ ] ((n < p) × IsPrime p)

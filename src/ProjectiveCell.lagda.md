@@ -1,6 +1,6 @@
 # The top cell of a projective space
 
-The stage $\mathbb{CP}^{n+1}$ is obtained from $\mathbb{CP}^n$ by attaching one cell along the sphere $S^{2n+1}$. We record two consequences of this description. The first is an induction principle for dependent functions on $\mathbb{CP}^{n+1}$. The second is the map $\mathbb{CP}^{n+1}\to\Sigma S^{2n+1}$ that collapses the old stage, together with its compatibility with the power maps. [The projective stages](Projective.lagda.md)
+The stage $\mathbb{CP}^{n+1}$ is obtained from $\mathbb{CP}^n$ by attaching one cell along the sphere $S^{2n+1}$. We record two consequences of this description. The first is an induction principle for dependent functions on $\mathbb{CP}^{n+1}$. The second is the map ${\mathbb{CP}^{n+1}\to\Sigma S^{2n+1}}$ that collapses the old stage, together with its compatibility with the power maps. [The projective stages](Projective.lagda.md)
 
 ```agda
 module ProjectiveCell where
@@ -15,7 +15,7 @@ open import Projective
 
 ## Induction over the new cell
 
-A point of $\mathbb{CP}^{n+1}$ lies over some $b$ in $K(\mathbb Z,2)$ and is a point of the join of the paths $o=b$ with the old fibre. The left end of this join, taken over all $b$, is the contractible space of based paths. To define a dependent function it is therefore enough to give its value at the constant path, its values on the old stage, and the dependent paths along the join segments that start at the constant path. Those segments are indexed by the attaching sphere. Path induction on $(b,p)$ produces the value at every left end together with all the segments leaving it, so the resulting function needs no computation rule for path induction.
+A point of $\mathbb{CP}^{n+1}$ lies over some $b$ in ${K(\mathbb Z,2)}$ and is a point of the join of the paths ${o=b}$ with the old fibre. The left end of this join, taken over all $b$, is the contractible space of based paths. To define a dependent function it is therefore enough to give its value at the constant path, its values on the old stage, and the dependent paths along the join segments that start at the constant path. Those segments are indexed by the attaching sphere. Path induction on ${(b,p)}$ produces the value at every left end together with all the segments leaving it, so the resulting function needs no computation rule for path induction.
 
 ```agda
 module _ {ℓ} (n : ℕ) (Q : CP (suc n) → Type ℓ)
@@ -40,7 +40,7 @@ module _ {ℓ} (n : ℕ) (Q : CP (suc n) → Type ℓ)
 
 ## Collapsing the old stage
 
-Send the left end of each join to the north pole and the old stage to the south pole. A join segment from the path $p:o=b$ to a point $u$ of the old fibre over $b$ goes to a meridian. To index it by the attaching sphere, transport $u$ back along $p$ into the fibre over $o$.
+Send the left end of each join to the north pole and the old stage to the south pole. A join segment from the path ${p:o=b}$ to a point $u$ of the old fibre over $b$ goes to a meridian. To index it by the attaching sphere, transport $u$ back along $p$ into the fibre over $o$.
 
 ```agda
 topCell : (n : ℕ) → CP (suc n) → Susp (HopfFiber n)

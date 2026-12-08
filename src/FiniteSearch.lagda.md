@@ -1,6 +1,6 @@
 # Search in a finite range
 
-Let $P$ and $Q$ be families over the natural numbers, and suppose that for every $k\le U$ we have $P(k)$ or $Q(k)$. If $P(k)$ cannot hold for all $k\le U$, then we can name a $k\le U$ with $Q(k)$. The proof inspects the range from the top. At $k=U$ the given alternative either supplies $Q(U)$ or leaves the shorter range $k\le U-1$, where $P$ again cannot hold throughout. When $U=0$ the range is the single point $0$.
+Let $P$ and $Q$ be families over the natural numbers, and suppose that for every ${k\le U}$ we have $P(k)$ or $Q(k)$. If $P(k)$ cannot hold for all ${k\le U}$, then we can name a ${k\le U}$ with $Q(k)$. The proof inspects the range from the top. At ${k=U}$ the given alternative either supplies $Q(U)$ or leaves the shorter range ${k\le U-1}$, where $P$ again cannot hold throughout. When ${U=0}$ the range is the single point $0$.
 
 ```agda
 module FiniteSearch where

@@ -1,6 +1,6 @@
 # Finite complex projective spaces
 
-We construct the stages of $\mathbb{CP}^\infty$ from the universal circle bundle over $K(\mathbb Z,2)$. This gives both the attaching map $S^{2n+1}\to\mathbb{CP}^n$ for the next stage and a power map $\psi_q$ that acts compatibly on all the stages and their attaching spheres.
+We construct the stages of $\mathbb{CP}^\infty$ from the universal circle bundle over ${K(\mathbb Z,2)}$. This gives both the attaching map ${S^{2n+1}\to\mathbb{CP}^n}$ for the next stage and a power map $\psi_q$ that acts compatibly on all the stages and their attaching spheres.
 ```agda
 module Projective where
 
@@ -19,7 +19,7 @@ open import Cubical.ZCohomology.Base using (coHomK; coHom-pt)
 open import Cubical.ZCohomology.Properties using (Iso-Kn-ΩKn+1)
 ```
 
-Write $o$ for the base point of $K(\mathbb Z,2)$. The universal bundle has fibre $o=b$ over $b$. We take the join of $n+1$ copies of this fibre at each $b$ and form the total space, `CP n`. At $o$ the initial fibre is $\Omega K(\mathbb Z,2)\simeq S^1$. Each join with $S^1$ raises the sphere dimension by two, so the fibre of $\mathbb{CP}^n\to K(\mathbb Z,2)$ at $o$ is $S^{2n+1}$.
+Write $o$ for the base point of ${K(\mathbb Z,2)}$. The universal bundle has fibre ${o=b}$ over $b$. We take the join of ${n+1}$ copies of this fibre at each $b$ and form the total space, `CP n`. At $o$ the initial fibre is ${\Omega K(\mathbb Z,2)\simeq S^1}$. Each join with $S^1$ raises the sphere dimension by two, so the fibre of ${\mathbb{CP}^n\to K(\mathbb Z,2)}$ at $o$ is $S^{2n+1}$.
 ```agda
 CP∞ : Type
 CP∞ = coHomK 2
@@ -64,7 +64,7 @@ extend n f c h (b , Join.push p u i) =
 
 ## Power maps
 
-The circle map of degree $q$ winds the generating loop $q$ times. Its suspension acts on $S^2$ and hence on the 2-truncation $K(\mathbb Z,2)$. Applying this map to paths gives a map on the initial fibre, and applying it to every join factor gives `fiberPower`.
+The circle map of degree $q$ winds the generating loop $q$ times. Its suspension acts on $S^2$ and hence on the 2-truncation ${K(\mathbb Z,2)}$. Applying this map to paths gives a map on the initial fibre, and applying it to every join factor gives `fiberPower`.
 ```agda
 circlePower : ℕ → S¹ → S¹
 circlePower q base = base
@@ -81,7 +81,7 @@ power : (n q : ℕ) → CP n → CP n
 power n q (b , u) = power∞ q b , fiberPower n q u
 ```
 
-To identify the action on the first fibre under `circleIso`, use the inverse isomorphism. It represents $x\in S^1$ by the loop that follows the meridian at $x$ and returns along the base meridian. The suspended power map sends these meridians to the meridians at $x^q$ and the base point. Applying `circleIso` gives the required equality on the circle.
+To identify the action on the first fibre under `circleIso`, use the inverse isomorphism. It represents ${x\in S^1}$ by the loop that follows the meridian at $x$ and returns along the base meridian. The suspended power map sends these meridians to the meridians at $x^q$ and the base point. Applying `circleIso` gives the required equality on the circle.
 ```agda
 circlePower-natural : (q : ℕ) (p : HopfFiber 0)
                     → Iso.fun circleIso (cong (power∞ q) p)

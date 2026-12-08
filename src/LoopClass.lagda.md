@@ -1,6 +1,6 @@
 # Loop classes on a sphere
 
-The argument for a general sphere uses three pieces of data on its loop space. In `LoopClass N j n` the sphere is $S^{N+2}$, the class has degree $d=2(j+1)$, and the coefficients are $\mathbb Z/p$ with $p=n+1$.
+The argument for a general sphere uses three pieces of data on its loop space. In `LoopClass N j n` the sphere is $S^{N+2}$, the class has degree ${d=2(j+1)}$, and the coefficients are $\mathbb Z/p$ with ${p=n+1}$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -22,7 +22,7 @@ open import GradedPower using (gradedPower)
 open import Residues using (residueRing)
 ```
 
-A loop class consists of a cocycle $b:\Omega S^N\to K(\mathbb Z/p,d)$ that vanishes on the constant loop, a proof that the *p*th cup power of its class is zero, and a map $S^d\to\Omega S^N$ on which the class is nonzero.
+A loop class consists of a cocycle ${b:\Omega S^N\to K(\mathbb Z/p,d)}$ that vanishes on the constant loop, a proof that the *p*th cup power of its class is zero, and a map ${S^d\to\Omega S^N}$ on which the class is nonzero.
 
 ```agda
 module _ (N j n : ℕ) where

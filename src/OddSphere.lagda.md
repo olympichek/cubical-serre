@@ -1,6 +1,6 @@
 # The loop class of an odd-dimensional sphere
 
-Let $a=2j+2$ and consider $S^{a+1}$, the suspension of $S^a$. A cocycle $u:S^a\to K(R,a)$ gives a class of degree $a$ on $\Omega S^{a+1}$, exactly as in the case $a=2$ of [the loop-space calculation](LoopCup.lagda.md). Since $a$ is even, the same argument shows that its *p*th cup power vanishes when $p\cdot1_R=0$. The suspension map $S^a\to\Omega S^{a+1}$ pulls the class back to $u$.
+Let ${a=2j+2}$ and consider $S^{a+1}$, the suspension of $S^a$. A cocycle ${u:S^a\to K(R,a)}$ gives a class of degree $a$ on $\Omega S^{a+1}$, exactly as in the case ${a=2}$ of [the loop-space calculation](LoopCup.lagda.md). Since $a$ is even, the same argument shows that its *p*th cup power vanishes when ${p\cdot1_R=0}$. The suspension map ${S^a\to\Omega S^{a+1}}$ pulls the class back to $u$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -42,7 +42,7 @@ open PlusBis
 
 ## The class and its meridian formula
 
-Write $a=a'+2$. Suspending $u$ and looping gives `loop-cocycle` on the loops at the north pole, and the same formula defines a cocycle on the paths from north to south. Appending the meridian at $x$ adds $u(x)$. In particular the suspension map $x\mapsto\mathop{\mathrm{merid}}(x)\cdot\mathop{\mathrm{merid}}(\ast)^{-1}$ recovers $u$ when $u(\ast)=0$.
+Write ${a=a'+2}$. Suspending $u$ and looping gives `loop-cocycle` on the loops at the north pole, and the same formula defines a cocycle on the paths from north to south. Appending the meridian at $x$ adds $u(x)$. In particular the suspension map ${x\mapsto\mathop{\mathrm{merid}}(x)\cdot\mathop{\mathrm{merid}}(\ast)^{-1}}$ recovers $u$ when ${u(\ast)=0}$.
 
 ```agda
 module _ {G : AbGroup ℓ-zero} (a' : ℕ) (u : S₊ (2 + a') → EM G (2 + a')) where
@@ -82,7 +82,7 @@ module _ {G : AbGroup ℓ-zero} (a' : ℕ) (u : S₊ (2 + a') → EM G (2 + a'))
 
 ## The vanishing power
 
-Let $a$ be even and $p\cdot1_R=0$. On the product of $S^a$ with the loop space, the meridian formula reads $t^{\ast}[c_S]=\mathop{\mathrm{pr}}\nolimits_2^{\ast}[c_N]+\mathop{\mathrm{pr}}\nolimits_1^{\ast}[u]$. The square of $\mathop{\mathrm{pr}}\nolimits_1^{\ast}[u]$ is pulled back from $H^{2a}(S^a;R)=0$. The [translation lemma](GradedPower.lagda.md) therefore gives equal *p*th powers on both sides, and these powers glue over the path fibration. [Gluing over a suspension](LoopCup.lagda.md)
+Let $a$ be even and ${p\cdot1_R=0}$. On the product of $S^a$ with the loop space, the meridian formula reads ${t^{\ast}[c_S]=\mathop{\mathrm{pr}}\nolimits_2^{\ast}[c_N]+\mathop{\mathrm{pr}}\nolimits_1^{\ast}[u]}$. The square of $\mathop{\mathrm{pr}}\nolimits_1^{\ast}[u]$ is pulled back from ${H^{2a}(S^a;R)=0}$. The [translation lemma](GradedPower.lagda.md) therefore gives equal *p*th powers on both sides, and these powers glue over the path fibration. [Gluing over a suspension](LoopCup.lagda.md)
 
 ```agda
 module _ (R : CommRing ℓ-zero) (a' : ℕ) (even : isEvenT (2 + a'))
@@ -122,7 +122,7 @@ module _ (R : CommRing ℓ-zero) (a' : ℕ) (even : isEvenT (2 + a'))
 
 ## The loop class
 
-Take $R=\mathbb Z/p$ with $p=n+1$ prime, and let $u$ be the generator of $H^a(S^a;R)$ with $a=2j+2$. The isomorphism $H^a(S^a;R)\cong R$ sends its class to $1\ne0$, so the class is nonzero. The meridian formula identifies the pullback of the loop class along the suspension map with this generator. Together with the vanishing power this is a [loop class](LoopClass.lagda.md) on $S^{2j+3}$.
+Take ${R=\mathbb Z/p}$ with ${p=n+1}$ prime, and let $u$ be the generator of $H^a(S^a;R)$ with ${a=2j+2}$. The isomorphism ${H^a(S^a;R)\cong R}$ sends its class to ${1\ne0}$, so the class is nonzero. The meridian formula identifies the pullback of the loop class along the suspension map with this generator. Together with the vanishing power this is a [loop class](LoopClass.lagda.md) on $S^{2j+3}$.
 
 ```agda
 oddLoopClass : (j n : ℕ) → IsPrime (suc n) → LoopClass (suc (doubleℕ j)) j n

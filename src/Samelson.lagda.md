@@ -1,6 +1,6 @@
 # Detecting the twisted class by a commutator
 
-Let $a$ be odd and let $u$ generate $H^a(S^a;R)$. The [twisted class](TwistedClass.lagda.md) $y$ on $\Omega S^{a+1}$ has degree $2a$. We evaluate it on the commutator of two copies of the suspension map $S^a\to\Omega S^{a+1}$. The commutator is trivial on both axes of $S^a\times S^a$, hence factors through the smash product $S^a\wedge S^a\simeq S^{2a}$. On $S^a\times S^a$ the class $y$ pulls back to twice the external product of the generators, which is nonzero as soon as $2\ne0$ in $R$.
+Let $a$ be odd and let $u$ generate $H^a(S^a;R)$. The [twisted class](TwistedClass.lagda.md) $y$ on $\Omega S^{a+1}$ has degree $2a$. We evaluate it on the commutator of two copies of the suspension map ${S^a\to\Omega S^{a+1}}$. The commutator is trivial on both axes of ${S^a\times S^a}$, hence factors through the smash product ${S^a\wedge S^a\simeq S^{2a}}$. On ${S^a\times S^a}$ the class $y$ pulls back to twice the external product of the generators, which is nonzero as soon as ${2\ne0}$ in $R$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -42,7 +42,7 @@ open PlusBis
 
 ## Maps out of a smash product
 
-A map $f:A\times B\to C$ that is constant with value $c_0$ on each axis factors through $A\wedge B$. The two homotopies need not agree at the common base point of the axes. We correct the second one by the loop measuring their difference there, after which they agree and define the map on the collapsed wedge. On pairs the factored map computes to $f$.
+A map ${f:A\times B\to C}$ that is constant with value $c_0$ on each axis factors through ${A\wedge B}$. The two homotopies need not agree at the common base point of the axes. We correct the second one by the loop measuring their difference there, after which they agree and define the map on the collapsed wedge. On pairs the factored map computes to $f$.
 
 ```agda
 module _ {ℓ ℓ' ℓ''} {A : Pointed ℓ} {B : Pointed ℓ'} {C : Type ℓ''}
@@ -68,7 +68,7 @@ module _ {ℓ ℓ' ℓ''} {A : Pointed ℓ} {B : Pointed ℓ'} {C : Type ℓ''}
 
 ## The commutator
 
-Write $\sigma(x)$ for the loop that follows the meridian at $x$ and returns along the base meridian. The commutator of $\sigma(x)$ and $\sigma(y)$ is the loop $\sigma(x)\sigma(y)\cdot(\sigma(y)\sigma(x))^{-1}$. Since $\sigma$ of the base point is homotopic to the constant loop, the commutator is homotopic to the constant loop whenever $x$ or $y$ is the base point.
+Write $\sigma(x)$ for the loop that follows the meridian at $x$ and returns along the base meridian. The commutator of $\sigma(x)$ and $\sigma(y)$ is the loop ${\sigma(x)\sigma(y)\cdot(\sigma(y)\sigma(x))^{-1}}$. Since $\sigma$ of the base point is homotopic to the constant loop, the commutator is homotopic to the constant loop whenever $x$ or $y$ is the base point.
 
 ```agda
 module Commutator (R : CommRing ℓ-zero) (a' : ℕ) (a-odd : isOddT (suc a')) where
@@ -143,7 +143,7 @@ The shear at the base point is the identity, since $u$ vanishes there. Transport
                    ∙ cong (shear y) (along-σ x v)
 ```
 
-Starting from $(0,0)$, the shears for $x$ and then $y$ give $(u(x)+u(y),\mspace{3mu}u(x)\smile u(y))$ up to zero terms. Starting instead from $(0,w)$ and applying the shears in the other order gives $(u(y)+u(x),\mspace{3mu}w+u(y)\smile u(x))$. The two results agree for
+Starting from ${(0,0)}$, the shears for $x$ and then $y$ give ${(u(x)+u(y),\mspace{3mu}u(x)\smile u(y))}$ up to zero terms. Starting instead from ${(0,w)}$ and applying the shears in the other order gives ${(u(y)+u(x),\mspace{3mu}w+u(y)\smile u(x))}$. The two results agree for
 
 $$
 w=u(x)\smile u(y)-u(y)\smile u(x).
@@ -171,7 +171,7 @@ $$
                ∙ lUnitₖ d (cup (u x) (u y)))) i
 ```
 
-The commutator ends with the inverse of $\sigma(y)\sigma(x)$, and transport along an inverse path undoes the transport along the path. The balance equation therefore identifies the transport of $(0,0)$ along the commutator with $(0,w)$. Its second coordinate is the value of the twisted class.
+The commutator ends with the inverse of $\sigma(y)\sigma(x)$, and transport along an inverse path undoes the transport along the path. The balance equation therefore identifies the transport of ${(0,0)}$ along the commutator with ${(0,w)}$. Its second coordinate is the value of the twisted class.
 
 ```agda
     track-commutator : (x y : A)
@@ -185,7 +185,7 @@ The commutator ends with the inverse of $\sigma(y)\sigma(x)$, and transport alon
       ∙ subst⁻Subst Twist (σ y ∙ σ x) (0ₖ a , difference x y)
 ```
 
-Graded commutativity for the odd degree $a$ gives $u(y)\smile u(x)=-u(x)\smile u(y)$. The degree transport in the library statement runs along a loop in the natural numbers and is trivial. By distributivity the difference $w$ equals $(u(x)+u(x))\smile u(y)$.
+Graded commutativity for the odd degree $a$ gives ${u(y)\smile u(x)=-u(x)\smile u(y)}$. The degree transport in the library statement runs along a loop in the natural numbers and is trivial. By distributivity the difference $w$ equals ${(u(x)+u(x))\smile u(y)}$.
 
 ```agda
     sign : EM G d → EM G d
@@ -207,7 +207,7 @@ Graded commutativity for the odd degree $a$ gives $u(y)\smile u(x)=-u(x)\smile u
 
 ## Nonvanishing
 
-Cup product with the generator is an equivalence from $K(R,a)$ to the based maps $S^a\to K(R,2a)$. This is the pointwise form of the Thom isomorphism used for the Gysin sequence. Suppose the twisted class vanished on every commutator. Then for each $x$ the based maps $y\mapsto(u(x)+u(x))\smile u(y)$ and $y\mapsto0\smile u(y)$ would agree, so $u(x)+u(x)=0$.
+Cup product with the generator is an equivalence from ${K(R,a)}$ to the based maps ${S^a\to K(R,2a)}$. This is the pointwise form of the Thom isomorphism used for the Gysin sequence. Suppose the twisted class vanished on every commutator. Then for each $x$ the based maps ${y\mapsto(u(x)+u(x))\smile u(y)}$ and ${y\mapsto0\smile u(y)}$ would agree, so ${u(x)+u(x)=0}$.
 
 ```agda
   private
@@ -230,7 +230,7 @@ Cup product with the generator is an equivalence from $K(R,a)$ to the based maps
       coef-one = gen-HⁿSⁿ-raw↦1 ring a
 ```
 
-Thus $[u]+[u]=0$ in $H^a(S^a;R)$. The isomorphism of this group with $R$ sends $[u]$ to $1$, so $1+1=0$ in $R$. Contrapositively, if $2\ne0$ in $R$ then the twisted class is not null on the commutators.
+Thus ${[u]+[u]=0}$ in $H^a(S^a;R)$. The isomorphism of this group with $R$ sends $[u]$ to $1$, so ${1+1=0}$ in $R$. Contrapositively, if ${2\ne0}$ in $R$ then the twisted class is not null on the commutators.
 
 ```agda
   commutator-detected : ¬ (C.1r C.+ C.1r ≡ C.0r)

@@ -1,6 +1,6 @@
 # A twisted class on the loop space of a suspension
 
-Let $u:A\to K(R,a)$ be a cocycle of odd degree $a$ with $[u]^2=0$. On $\Omega\Sigma A$ the class obtained by suspending and looping $u$ has odd degree, so its powers carry no information. We construct instead a class of degree $2a$ and show that its *p*th cup power vanishes whenever $p\cdot 1_R=0$. The class is defined by transport in a family over $\Sigma A$ whose fibre is $K(R,a)\times K(R,2a)$.
+Let ${u:A\to K(R,a)}$ be a cocycle of odd degree $a$ with ${[u]^2=0}$. On $\Omega\Sigma A$ the class obtained by suspending and looping $u$ has odd degree, so its powers carry no information. We construct instead a class of degree $2a$ and show that its *p*th cup power vanishes whenever ${p\cdot 1_R=0}$. The class is defined by transport in a family over $\Sigma A$ whose fibre is ${K(R,a)\times K(R,2a)}$.
 
 ```agda
 {-# OPTIONS --lossy-unification #-}
@@ -52,7 +52,7 @@ module _ {G : AbGroup ℓ-zero} (k : ℕ) where
                 ∙ cong (λ z → b +[ k ]ₖ z) (lCancelₖ k c) ∙ rUnitₖ k b
 ```
 
-In a ring, suppose $u^2=0$ and $xu=-ux$. Then $(xu)(xu)=x\mspace{2mu}(ux)\mspace{2mu}u=-x\mspace{2mu}(xu)\mspace{2mu}u=-x\mspace{2mu}x\mspace{2mu}u^2=0$.
+In a ring, suppose ${u^2=0}$ and ${xu=-ux}$. Then ${(xu)(xu)=x\mspace{2mu}(ux)\mspace{2mu}u=-x\mspace{2mu}(xu)\mspace{2mu}u=-x\mspace{2mu}x\mspace{2mu}u^2=0}$.
 
 ```agda
 private
@@ -75,7 +75,7 @@ private
 
 ## The twisted family
 
-Write $a=a'+1$ and $d=2a$, and let $F=K(R,a)\times K(R,d)$. For $x:A$ the shear
+Write ${a=a'+1}$ and ${d=2a}$, and let ${F=K(R,a)\times K(R,d)}$. For $x:A$ the shear
 
 $$
 \varphi_x(s,t)=(s+u(x),\mspace{3mu}t+s\smile u(x))
@@ -119,7 +119,7 @@ module Twisted (R : CommRing ℓ-zero) (a' : ℕ) {A : Type₀}
   shearEquiv x = isoToEquiv (iso (shear x) (unshear x) (shear-unshear x) (unshear-shear x))
 ```
 
-Glue two copies of $F$ over the poles of $\Sigma A$ by letting the meridian at $x$ act through $\varphi_x$. Transporting the point $(0,0)$ along a path $q$ from the north pole gives a point `track q` of the fibre at its endpoint. Transport along a composite path is the composite of the transports, and transport along the meridian at $x$ is $\varphi_x$ by univalence.
+Glue two copies of $F$ over the poles of $\Sigma A$ by letting the meridian at $x$ act through $\varphi_x$. Transporting the point ${(0,0)}$ along a path $q$ from the north pole gives a point `track q` of the fibre at its endpoint. Transport along a composite path is the composite of the transports, and transport along the meridian at $x$ is $\varphi_x$ by univalence.
 
 ```agda
   Twist : Susp A → Type₀
@@ -163,13 +163,13 @@ The first coordinate of `track` on loops is the usual class of degree $a$, which
 
 ## Vanishing of the *p*th power
 
-Let $t(x,q)=q\cdot\mathop{\mathrm{merid}}(x)$ be the transition map of the based path fibration, and write $y_N$, $y_S$ and $\ell$ for the three classes above. Reading off the second coordinate of `track-merid` gives
+Let ${t(x,q)=q\cdot\mathop{\mathrm{merid}}(x)}$ be the transition map of the based path fibration, and write $y_N$, $y_S$ and $\ell$ for the three classes above. Reading off the second coordinate of `track-merid` gives
 
 $$
 t^{\ast}y_S=\mathop{\mathrm{pr}}\nolimits_2^{\ast}y_N+\mathop{\mathrm{pr}}\nolimits_2^{\ast}\ell\smile\mathop{\mathrm{pr}}\nolimits_1^{\ast}[u].
 $$
 
-Call the last term $z$. It is a product of two classes $X$ and $U$ of odd degree $a$ with $U^2=0$, pulled back from $[u]^2=0$. Graded commutativity gives $XU=-UX$ in the total cohomology ring, so $z^2=0$ by the ring lemma above. Both $z$ and the pullback of $y_N$ have the even degree $d$.
+Call the last term $z$. It is a product of two classes $X$ and $U$ of odd degree $a$ with ${U^2=0}$, pulled back from ${[u]^2=0}$. Graded commutativity gives ${XU=-UX}$ in the total cohomology ring, so ${z^2=0}$ by the ring lemma above. Both $z$ and the pullback of $y_N$ have the even degree $d$.
 
 ```agda
   module _ (a-odd : isOddT a) (d-even : isEvenT d)
@@ -216,7 +216,7 @@ Call the last term $z$. It is a product of two classes $X$ and $U$ of odd degree
       add-meridian = cong ∣_∣₂ (funExt λ e → cong snd (track-merid (fst e) (snd e)))
 ```
 
-The [translation lemma](GradedPower.lagda.md) now gives $(\mathop{\mathrm{pr}}\nolimits_2^{\ast}y_N+z)^p=(\mathop{\mathrm{pr}}\nolimits_2^{\ast}y_N)^p$. By naturality the *p*th powers of $y_N$ and $y_S$ therefore agree over the equator. The [gluing lemma for the path fibration](LoopCup.lagda.md) shows that such a class of positive degree is zero.
+The [translation lemma](GradedPower.lagda.md) now gives ${(\mathop{\mathrm{pr}}\nolimits_2^{\ast}y_N+z)^p=(\mathop{\mathrm{pr}}\nolimits_2^{\ast}y_N)^p}$. By naturality the *p*th powers of $y_N$ and $y_S$ therefore agree over the equator. The [gluing lemma for the path fibration](LoopCup.lagda.md) shows that such a class of positive degree is zero.
 
 ```agda
     twisted-power-zero : gradedPower {R = R} d (suc p) ∣ north-class ∣₂
