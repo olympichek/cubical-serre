@@ -39,63 +39,62 @@ loopPower (suc d) p = p ∙ loopPower d p
 There are two ways to combine pointed maps $f,g:S^{n+1}\to\Omega Y$. Pinching the sphere gives their sum `∙Π`, while concatenating the two loops at each point gives their pointwise product. To identify these operations, form the pinch sum of $(f,1)$ and $(1,g)$ in $\Omega Y\times\Omega Y$, where $1$ is the constant loop. Its two projections are $f$ and $g$ by the unit laws. Postcomposing with concatenation therefore gives the pointwise product, and naturality of the pinch sum identifies it with the original sum.
 
 ```agda
-private
-  loopSphereSum : ∀ {ℓ} (n : ℕ) {Y : Pointed ℓ}
-    (f g : S₊∙ (suc n) →∙ Ω Y)
-    → fst (∙Π {n = suc n} f g) ≡ λ x → f .fst x ∙ g .fst x
-  loopSphereSum n {Y} f g =
-    cong (λ z → ∙Π {n = suc n} z g .fst) (sym leftUnit)
-    ∙ cong (λ z → ∙Π {n = suc n} (mul ∘∙ l) z .fst) (sym rightUnit)
-    ∙ cong fst (sym (∙Π∘∙ n l r mul))
-    ∙ funExt (λ x → cong₂ _∙_ (funExt⁻ (cong fst first) x)
-                               (funExt⁻ (cong fst second) x))
-    where
-    L = Ω Y
-    T : Pointed _
-    T = (fst L × fst L) , (refl , refl)
-    l r : S₊∙ (suc n) →∙ T
-    l = (λ x → f .fst x , refl) , λ i → f .snd i , refl
-    r = (λ x → refl , g .fst x) , λ i → refl , g .snd i
-    mul : T →∙ L
-    mul = (λ z → z .fst ∙ z .snd) , sym (rUnit refl)
-    leftUnit : mul ∘∙ l ≡ f
-    leftUnit = →∙Homogeneous≡ (isHomogeneousPath (fst Y) refl)
-      (funExt (λ x → sym (rUnit (f .fst x))))
-    rightUnit : mul ∘∙ r ≡ g
-    rightUnit = →∙Homogeneous≡ (isHomogeneousPath (fst Y) refl)
-      (funExt (λ x → sym (lUnit (g .fst x))))
-    pr₁ pr₂ : T →∙ L
-    pr₁ = fst , refl
-    pr₂ = snd , refl
-    same : {h k : S₊∙ (suc n) →∙ L} → h .fst ≡ k .fst → h ≡ k
-    same = →∙Homogeneous≡ (isHomogeneousPath (fst Y) refl)
-    first : pr₁ ∘∙ ∙Π l r ≡ f
-    first = ∙Π∘∙ n l r pr₁ ∙ cong₂ ∙Π (same refl) (same refl) ∙ ∙Π-rUnit f
-    second : pr₂ ∘∙ ∙Π l r ≡ g
-    second = ∙Π∘∙ n l r pr₂ ∙ cong₂ ∙Π (same refl) (same refl) ∙ ∙Π-lUnit g
+loopSphereSum : ∀ {ℓ} (n : ℕ) {Y : Pointed ℓ}
+  (f g : S₊∙ (suc n) →∙ Ω Y)
+  → fst (∙Π {n = suc n} f g) ≡ λ x → f .fst x ∙ g .fst x
+loopSphereSum n {Y} f g =
+  cong (λ z → ∙Π {n = suc n} z g .fst) (sym leftUnit)
+  ∙ cong (λ z → ∙Π {n = suc n} (mul ∘∙ l) z .fst) (sym rightUnit)
+  ∙ cong fst (sym (∙Π∘∙ n l r mul))
+  ∙ funExt (λ x → cong₂ _∙_ (funExt⁻ (cong fst first) x)
+                             (funExt⁻ (cong fst second) x))
+  where
+  L = Ω Y
+  T : Pointed _
+  T = (fst L × fst L) , (refl , refl)
+  l r : S₊∙ (suc n) →∙ T
+  l = (λ x → f .fst x , refl) , λ i → f .snd i , refl
+  r = (λ x → refl , g .fst x) , λ i → refl , g .snd i
+  mul : T →∙ L
+  mul = (λ z → z .fst ∙ z .snd) , sym (rUnit refl)
+  leftUnit : mul ∘∙ l ≡ f
+  leftUnit = →∙Homogeneous≡ (isHomogeneousPath (fst Y) refl)
+    (funExt (λ x → sym (rUnit (f .fst x))))
+  rightUnit : mul ∘∙ r ≡ g
+  rightUnit = →∙Homogeneous≡ (isHomogeneousPath (fst Y) refl)
+    (funExt (λ x → sym (lUnit (g .fst x))))
+  pr₁ pr₂ : T →∙ L
+  pr₁ = fst , refl
+  pr₂ = snd , refl
+  same : {h k : S₊∙ (suc n) →∙ L} → h .fst ≡ k .fst → h ≡ k
+  same = →∙Homogeneous≡ (isHomogeneousPath (fst Y) refl)
+  first : pr₁ ∘∙ ∙Π l r ≡ f
+  first = ∙Π∘∙ n l r pr₁ ∙ cong₂ ∙Π (same refl) (same refl) ∙ ∙Π-rUnit f
+  second : pr₂ ∘∙ ∙Π l r ≡ g
+  second = ∙Π∘∙ n l r pr₂ ∙ cong₂ ∙Π (same refl) (same refl) ∙ ∙Π-lUnit g
 
 ```
 
 The $d$-fold pinch sum of the identity is a sphere self-map of degree $d$, since degree takes pinch sums to sums of integers. Postcomposing this representative with a pointed $f:S^{n+1}\to\Omega Y$ gives the $d$-fold pointwise power of $f$. Degree classifies sphere self-maps up to homotopy, so every self-map $s$ of degree $d$ has the same effect. The equality of set-truncated maps yields a merely existing homotopy $f\circ s\simeq f^d$ in `degreeAction`.
 
 ```agda
-  sphereMultiple : (n d : ℕ) → S₊∙ (suc n) →∙ S₊∙ (suc n)
-  sphereMultiple n zero = 1Π
-  sphereMultiple n (suc d) = ∙Π (idfun∙ _) (sphereMultiple n d)
+sphereMultiple : (n d : ℕ) → S₊∙ (suc n) →∙ S₊∙ (suc n)
+sphereMultiple n zero = 1Π
+sphereMultiple n (suc d) = ∙Π (idfun∙ _) (sphereMultiple n d)
 
-  multipleDegree : (n d : ℕ) → degree (suc n) (sphereMultiple n d .fst) ≡ pos d
-  multipleDegree n zero = degreeConst (suc n)
-  multipleDegree n (suc d) = degreeHom (idfun∙ _) (sphereMultiple n d)
-    ∙ cong₂ Int._+_ (degreeIdfun (suc n)) (multipleDegree n d)
-    ∙ sym (Int.pos+ 1 d)
+multipleDegree : (n d : ℕ) → degree (suc n) (sphereMultiple n d .fst) ≡ pos d
+multipleDegree n zero = degreeConst (suc n)
+multipleDegree n (suc d) = degreeHom (idfun∙ _) (sphereMultiple n d)
+  ∙ cong₂ Int._+_ (degreeIdfun (suc n)) (multipleDegree n d)
+  ∙ sym (Int.pos+ 1 d)
 
-  multipleAction : ∀ {ℓ} (n d : ℕ) {Y : Pointed ℓ} (f : S₊∙ (suc n) →∙ Ω Y)
-    → f .fst ∘ sphereMultiple n d .fst ≡ loopPower d ∘ f .fst
-  multipleAction n zero f = funExt (λ _ → f .snd)
-  multipleAction n (suc d) f =
-    cong fst (∙Π∘∙ n (idfun∙ _) (sphereMultiple n d) f)
-    ∙ loopSphereSum n (f ∘∙ idfun∙ _) (f ∘∙ sphereMultiple n d)
-    ∙ funExt (λ x → cong (f .fst x ∙_) (funExt⁻ (multipleAction n d f) x))
+multipleAction : ∀ {ℓ} (n d : ℕ) {Y : Pointed ℓ} (f : S₊∙ (suc n) →∙ Ω Y)
+  → f .fst ∘ sphereMultiple n d .fst ≡ loopPower d ∘ f .fst
+multipleAction n zero f = funExt (λ _ → f .snd)
+multipleAction n (suc d) f =
+  cong fst (∙Π∘∙ n (idfun∙ _) (sphereMultiple n d) f)
+  ∙ loopSphereSum n (f ∘∙ idfun∙ _) (f ∘∙ sphereMultiple n d)
+  ∙ funExt (λ x → cong (f .fst x ∙_) (funExt⁻ (multipleAction n d f) x))
 
 degreeAction : ∀ {ℓ} (n d : ℕ) {Y : Pointed ℓ} (f : S₊∙ (suc n) →∙ Ω Y)
   (s : S₊ (suc n) → S₊ (suc n)) → degree (suc n) s ≡ pos d
@@ -110,7 +109,7 @@ degreeAction n d f s deg = PT.map (λ h → cong (f .fst ∘_) h ∙ multipleAct
 
 ```
 
-The attaching sphere comes with an isomorphism to a standard sphere, and its map into $\Omega S^3$ need not carry specified basepoint data. We conjugate its self-map by the isomorphism to compute the degree. Since $S^3$ is simply connected, the image of the sphere's basepoint is a loop merely equal to the constant loop. This supplies the pointing needed for `degreeAction` inside the propositional truncation of `sphereDegreeAction`.
+The attaching sphere comes with an isomorphism to a standard sphere, and its map into a loop space $\Omega Y$ need not carry specified basepoint data. We conjugate its self-map by the isomorphism to compute the degree. Suppose every loop in $Y$ is merely equal to the constant loop. Then the image of the sphere's basepoint supplies the pointing needed for `degreeAction` inside the propositional truncation of `loopDegreeAction`. Since $S^3$ is simply connected, this applies to $\Omega S^3$ and gives `sphereDegreeAction`.
 
 ```agda
 LoopsS³ : Type
@@ -125,11 +124,12 @@ private
 sphereDegree : ∀ {ℓ} {X : Type ℓ} {n : ℕ} → Iso X (S₊ (suc n)) → (X → X) → ℤ
 sphereDegree {n = n} e s = degree (suc n) (Iso.fun e ∘ s ∘ Iso.inv e)
 
-sphereDegreeAction : ∀ {ℓ} {X : Type ℓ} (n d : ℕ) (e : Iso X (S₊ (suc n)))
-  (s : X → X) (f : X → LoopsS³) → sphereDegree e s ≡ pos d
+loopDegreeAction : ∀ {ℓ ℓ'} {Y : Pointed ℓ'} → ((p : typ (Ω Y)) → ∥ p ≡ refl ∥₁)
+  → {X : Type ℓ} (n d : ℕ) (e : Iso X (S₊ (suc n)))
+  (s : X → X) (f : X → typ (Ω Y)) → sphereDegree e s ≡ pos d
   → ∥ f ∘ s ≡ loopPower d ∘ f ∥₁
-sphereDegreeAction n d e s f deg = PT.rec PT.squash₁ step
-  (merelyRefl (f (Iso.inv e (ptSn (suc n)))))
+loopDegreeAction {Y = Y} connected n d e s f deg = PT.rec PT.squash₁ step
+  (connected (f (Iso.inv e (ptSn (suc n)))))
   where
   step : f (Iso.inv e (ptSn (suc n))) ≡ refl → ∥ f ∘ s ≡ loopPower d ∘ f ∥₁
   step p = PT.map (λ h → funExt λ x →
@@ -137,30 +137,43 @@ sphereDegreeAction n d e s f deg = PT.rec PT.squash₁ step
       ∙ cong f (sym (Iso.ret e _))
       ∙ funExt⁻ h (Iso.fun e x)
       ∙ cong (loopPower d ∘ f) (Iso.ret e x))
-    (degreeAction n d {Y = S₊∙ 3} (f ∘ Iso.inv e , p) _ deg)
+    (degreeAction n d {Y = Y} (f ∘ Iso.inv e , p) _ deg)
+
+sphereDegreeAction : ∀ {ℓ} {X : Type ℓ} (n d : ℕ) (e : Iso X (S₊ (suc n)))
+  (s : X → X) (f : X → LoopsS³) → sphereDegree e s ≡ pos d
+  → ∥ f ∘ s ≡ loopPower d ∘ f ∥₁
+sphereDegreeAction = loopDegreeAction {Y = S₊∙ 3} merelyRefl
 
 ```
 
 ## Cancelling the attaching map
 
-Write $a:S^{2n+1}\to\mathbb{CP}^n$ for the attaching map and $s$ for the lift of $\psi_q$ to the sphere. The square $\psi_q\circ a=a\circ s$ makes $(g\circ\psi_q)\circ a$ homotopic to $(g\circ a)^d$ when $s$ has degree $d$. Thus the pointwise product $g^d\cdot(g\circ\psi_q)^{-1}$ restricts to a loop followed by its inverse. The resulting nullhomotopy is exactly the input to the [extension over a projective cell](Projective.lagda.md). The extended map restricts to this product by construction.
+Write $a:S^{2n+1}\to\mathbb{CP}^n$ for the attaching map and $s$ for the lift of $\psi_q$ to the sphere. The square $\psi_q\circ a=a\circ s$ makes $(g\circ\psi_q)\circ a$ homotopic to $(g\circ a)^d$ when $s$ has degree $d$. Thus the pointwise product $g^d\cdot(g\circ\psi_q)^{-1}$ restricts to a loop followed by its inverse. The resulting nullhomotopy is exactly the input to the [extension over a projective cell](Projective.lagda.md). The extended map restricts to this product by construction. The construction `cellExtension` applies to every $\Omega Y$ whose loops are merely constant, and `projectiveExtension` is its instance for $S^3$.
 
 ```agda
+cellExtension : ∀ {ℓ} {Y : Pointed ℓ} → ((p : typ (Ω Y)) → ∥ p ≡ refl ∥₁)
+  → (n q d : ℕ) (g : CP n → typ (Ω Y))
+  → sphereDegree (sphereFiberIso n) (fiberPower n q) ≡ pos d
+  → ∥ Σ[ h ∈ (CP (suc n) → typ (Ω Y)) ]
+      (h ∘ include n ≡ λ x → loopPower d (g x) ∙ sym (g (power n q x))) ∥₁
+cellExtension {Y = Y} connected n q d g deg = PT.map build
+  (loopDegreeAction {Y = Y} connected (doubleℕ n) d (sphereFiberIso n) (fiberPower n q)
+    (g ∘ attach n) deg)
+  where
+  difference : CP n → typ (Ω Y)
+  difference x = loopPower d (g x) ∙ sym (g (power n q x))
+
+  build : (g ∘ attach n ∘ fiberPower n q ≡ loopPower d ∘ g ∘ attach n)
+    → Σ[ h ∈ (CP (suc n) → typ (Ω Y)) ] (h ∘ include n ≡ difference)
+  build eq = extend n difference refl
+    (λ u → sym (cong (loopPower d (g (attach n u)) ∙_)
+                     (cong sym (funExt⁻ eq u)) ∙ rCancel _)) , refl
+
 projectiveExtension : (n q d : ℕ) (g : CP n → LoopsS³)
   → sphereDegree (sphereFiberIso n) (fiberPower n q) ≡ pos d
   → ∥ Σ[ h ∈ (CP (suc n) → LoopsS³) ]
       (h ∘ include n ≡ λ x → loopPower d (g x) ∙ sym (g (power n q x))) ∥₁
-projectiveExtension n q d g deg = PT.map build
-  (sphereDegreeAction (doubleℕ n) d (sphereFiberIso n) (fiberPower n q) (g ∘ attach n) deg)
-  where
-  difference : CP n → LoopsS³
-  difference x = loopPower d (g x) ∙ sym (g (power n q x))
-
-  build : (g ∘ attach n ∘ fiberPower n q ≡ loopPower d ∘ g ∘ attach n)
-    → Σ[ h ∈ (CP (suc n) → LoopsS³) ] (h ∘ include n ≡ difference)
-  build eq = extend n difference refl
-    (λ u → sym (cong (loopPower d (g (attach n u)) ∙_)
-                     (cong sym (funExt⁻ eq u)) ∙ rCancel _)) , refl
+projectiveExtension = cellExtension {Y = S₊∙ 3} merelyRefl
 
 ```
 

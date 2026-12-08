@@ -1,6 +1,6 @@
-# Serre nonvanishing for the 2-sphere
+# Serre nonvanishing for spheres
 
-For every bound $N$, some homotopy group $\pi_k(S^2)$ with $k>N$ contains a class distinct from the identity. We obtain such a degree by choosing a prime $p>N$ and exhibiting nonvanishing in degree $2p$. As a consequence, $S^2$ has no finite h-level.
+For every bound $N$, some homotopy group $\pi_k(S^2)$ with $k>N$ contains a class distinct from the identity. We obtain such a degree by choosing a prime $p>N$ and exhibiting nonvanishing in degree $2p$. As a consequence, $S^2$ has no finite h-level. For a sphere $S^N$ of any dimension $N\ge2$ we prove that no bound $B$ makes all the groups $\pi_k(S^N)$ with $k>B$ trivial, and hence that $S^N$ has no finite h-level either.
 
 ```agda
 module Serre where
@@ -13,12 +13,14 @@ open import Cubical.Data.Nat.Order
   using (_<_; _≤_; <-weaken; <≤-trans; zero-≤; ≤-suc; suc-≤-suc; ¬-<-zero; <-irrefl)
 open import Cubical.Data.Sigma using (Σ-syntax; _×_; ∃-syntax)
 open import Cubical.HITs.S2.Base using (S²; S²∙)
+open import Cubical.HITs.Sn.Base using (S₊; S₊∙)
 open import Cubical.HITs.SetTruncation using (isContr→isContrSetTrunc)
 open import Cubical.Homotopy.Group.Base using (π; 1π; hLevΩ+)
 open import Cubical.Relation.Nullary using (¬_)
 import Cubical.HITs.PropositionalTruncation as PT
 open import Primes using (primeAbove)
 open import PrimeClass using (prime-class)
+open import Spheres using (groups-unbounded; sphere-not-truncated)
 ```
 
 In the statement below, `1π` is the identity class. The outer existential is propositionally truncated. For each bound we prove the existence of a degree and a nonidentity class together.
@@ -79,4 +81,28 @@ S²-not-truncated n level-n =
     level-k+0 : isOfHLevel (k + 0) S²
     level-k+0 = subst (λ j → isOfHLevel j S²)
                       (gap+n≡k ∙ sym (+-zero k)) (isOfHLevelPlus gap level-n)
+```
+
+## Spheres of every dimension
+
+Let $N\ge2$ and suppose that $\pi_k(S^N)$ is trivial for every $k>B$. We derive a contradiction, choosing the prime only after the bound is given. This is the negative form of nonvanishing: it does not name a degree $k>B$ with a nonidentity class, but it excludes that all of them are trivial.
+
+The argument needs a class $b$ of even degree $2j$ on $\Omega S^N$ with coefficients in $\mathbb F_p$, such that $b^p=0$ and such that $b$ is nonzero on some map $S^{2j}\to\Omega S^N$. For odd $N$ we take $2j=N-1$. The class comes from the fundamental class of $S^{N-1}$ as before, its *p*th power vanishes by the same gluing over the path fibration, and it is nonzero on the suspension map. For even $N$ that class has odd degree, and we take $2j=2(N-1)$ instead. Transport in a family over $S^N$ with fibre $K(\mathbb F_p,N-1)\times K(\mathbb F_p,2N-2)$, twisted by the cup product, defines a class of this degree. Appending a meridian changes it by a class of square zero, so its *p*th power vanishes again. On the commutator of two suspension maps, a map $S^{N-1}\wedge S^{N-1}\to\Omega S^N$, it restricts to twice a generator, which is nonzero when $p$ is odd. [The loop class](LoopClass.lagda.md) · [Odd spheres](OddSphere.lagda.md) · [The twisted class](TwistedClass.lagda.md) · [The commutator](Samelson.lagda.md) · [Even spheres](EvenSphere.lagda.md)
+
+Collapsing $\mathbb{CP}^{j-1}$ inside $\mathbb{CP}^j$ leaves the top cell $S^{2j}$, so the detecting map gives a map $\mathbb{CP}^j\to\Omega S^N$. We extend it over the higher cells, keeping the map on $S^{2j}$ through which its restriction to $\mathbb{CP}^j$ factors. At the cell of dimension $2i+2$ the power map $\psi_q$ has degree $q^{i+1}$ on the attaching sphere and $q^j$ on $S^{2j}$, so the extension multiplies the value of $b$ by $q^{i+1}-q^j$. Some $q$ keeps this nonzero modulo $p$ as long as $i+1-j<p-1$. Choose $p>B+2$. Beyond that range the attaching spheres have dimension greater than $B$, so the attaching maps are null by hypothesis and the map extends without change. [The top cell](ProjectiveCell.lagda.md) · [Values on a sphere](SphereValue.lagda.md) · [The stages](Tower.lagda.md)
+
+In this way we reach a map $h:\mathbb{CP}^{pj}\to\Omega S^N$. The collapse is injective on $H^{2j}$, so $h^{\ast}b\ne0$, and the Gysin sequence gives $(h^{\ast}b)^p\ne0$. This contradicts $b^p=0$. [Injectivity of the collapse](TopCell.lagda.md) · [Cup powers of even degree](GradedPower.lagda.md) · [Higher powers on projective space](ProjectivePower.lagda.md) · [The assembled argument](Spheres.lagda.md)
+
+In the statements below the sphere $S^N$ is `S₊ (2 + N)`.
+
+```agda
+SphereGroupsUnbounded : Type₀
+SphereGroupsUnbounded =
+  (N B : ℕ) → ¬ ((k : ℕ) → B < k → isContr (π k (S₊∙ (2 + N))))
+
+sphereGroupsUnbounded : SphereGroupsUnbounded
+sphereGroupsUnbounded = groups-unbounded
+
+Sⁿ-not-truncated : (N : ℕ) (n : HLevel) → ¬ isOfHLevel n (S₊ (2 + N))
+Sⁿ-not-truncated = sphere-not-truncated
 ```
