@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 90
     env:
       AGDA_VERSION: '2.9.0'
-      CUBICAL_REVISION: c37782bb4e382dc41035e0970409a0c17b55e6ce
+      CUBICAL_REVISION: 47a6e53089f16a8409efe402f1b172f9050a113c
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

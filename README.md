@@ -30,7 +30,7 @@ If $S^N$ had h-level $h$, then $\pi_k(S^N)$ would be trivial for every $k\ge h$.
 
 ## Typechecking and documentation
 
-Use [Agda 2.9.0](https://github.com/agda/agda/releases/tag/v2.9.0) and [Cubical revision `c37782b`](https://github.com/agda/cubical/tree/c37782bb4e382dc41035e0970409a0c17b55e6ce). [Register the Cubical checkout’s `cubical.agda-lib` with Agda](https://agda.readthedocs.io/en/latest/tools/package-system.html#installing-libraries). Import `Serre` to use the definitions. To check the library from the repository root, run
+Use [Agda 2.9.0](https://github.com/agda/agda/releases/tag/v2.9.0) and [Cubical revision `47a6e53`](https://github.com/agda/cubical/tree/47a6e53089f16a8409efe402f1b172f9050a113c). [Register the Cubical checkout’s `cubical.agda-lib` with Agda](https://agda.readthedocs.io/en/latest/tools/package-system.html#installing-libraries). Import `Serre` to use the definitions. To check the library from the repository root, run
 
 ```sh
 agda -Werror src/Serre.lagda.md

@@ -52,8 +52,8 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Cubical — revision c37782bb4e382dc41035e0970409a0c17b55e6ce
-https://github.com/agda/cubical/blob/c37782bb4e382dc41035e0970409a0c17b55e6ce/LICENSE
+Cubical — revision 47a6e53089f16a8409efe402f1b172f9050a113c
+https://github.com/agda/cubical/blob/47a6e53089f16a8409efe402f1b172f9050a113c/LICENSE
 
 MIT License (with exceptions for individual files, see below)
 
@@ -90,7 +90,7 @@ https://opensource.org/license/bsd-3-clause/
 
 Cubical.Tactics.Reflection — BSD-3-Clause
 This module includes utilities adapted from the 1Lab.
-https://github.com/agda/cubical/blob/c37782bb4e382dc41035e0970409a0c17b55e6ce/Cubical/Tactics/Reflection.agda
+https://github.com/agda/cubical/blob/47a6e53089f16a8409efe402f1b172f9050a113c/Cubical/Tactics/Reflection.agda
 https://github.com/agda/cubical/pull/988#discussion_r1254612187
 
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
