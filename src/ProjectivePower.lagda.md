@@ -27,30 +27,16 @@ open import Cubical.Relation.Nullary using (¬_)
 open import Projective using (CP; origin)
 open import ProjectiveGysin using (CP-connected)
 open import GradedPower using (gradedPower; powerDegree)
+open import Doubling using (double-mono; mul-double)
 
 open PlusBis
 ```
 
-## Doubling and products
+## The degree bound
 
-Doubling is monotone and additive. Hence $k\cdot 2j=2(kj)$, and a bound $kj\leq m+1$ on the exponent gives the bound $k\cdot 2j<2m+3$ on the degree of the *k*th power.
+Since $k\cdot 2j=2(kj)$ and [doubling](Doubling.lagda.md) is monotone, a bound $kj\leq m+1$ on the exponent gives the bound $k\cdot 2j<2m+3$ on the degree of the *k*th power.
 
 ```agda
-private
-  double-mono : (i j : ℕ) → i ≤ j → doubleℕ i ≤ doubleℕ j
-  double-mono zero j le = zero-≤
-  double-mono (suc i) zero le = ⊥.rec (¬-<-zero le)
-  double-mono (suc i) (suc j) le = suc-≤-suc (suc-≤-suc
-    (double-mono i j (pred-≤-pred le)))
-
-  double-add : (a b : ℕ) → doubleℕ (a + b) ≡ doubleℕ a + doubleℕ b
-  double-add zero b = refl
-  double-add (suc a) b = cong (λ i → suc (suc i)) (double-add a b)
-
-  mul-double : (k j : ℕ) → k · doubleℕ j ≡ doubleℕ (k · j)
-  mul-double zero j = refl
-  mul-double (suc k) j = cong (doubleℕ j +_) (mul-double k j) ∙ sym (double-add j (k · j))
-
 degreeBound : (m j k : ℕ) → k · j ≤ suc m → k · doubleℕ j < 3 + doubleℕ m
 degreeBound m j k le = subst (_< 3 + doubleℕ m) (sym (mul-double k j))
   (suc-≤-suc (double-mono (k · j) (suc m) le))

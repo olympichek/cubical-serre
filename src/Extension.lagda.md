@@ -12,8 +12,8 @@ open import Cubical.Foundations.Isomorphism
 open import Cubical.Foundations.Pointed
 open import Cubical.Foundations.Pointed.Homogeneous
 open import Cubical.Data.Int as Int using (ℤ; pos)
-open import Cubical.Data.Nat using (ℕ; suc; zero; doubleℕ; _+_; _·_)
-open import Cubical.Data.Sigma using (_×_; ΣPathP)
+open import Cubical.Data.Nat using (ℕ; suc; zero; doubleℕ; _+_)
+open import Cubical.Data.Sigma using (_×_)
 open import Cubical.HITs.Sn.Properties using (sphereConnected)
 open import Cubical.HITs.Truncation using (propTruncTrunc1Iso)
 open import Cubical.Homotopy.Connected using (isConnectedPath; isConnectedSubtr)
@@ -184,12 +184,6 @@ loopPowerAdd : ∀ {ℓ} {Y : Type ℓ} {y : Y} (k q : ℕ) (p : y ≡ y)
   → loopPower (k + q) p ≡ loopPower k p ∙ loopPower q p
 loopPowerAdd zero q p = lUnit _
 loopPowerAdd (suc k) q p = cong (p ∙_) (loopPowerAdd k q p) ∙ assoc _ _ _
-
-loopPowerMul : ∀ {ℓ} {Y : Type ℓ} {y : Y} (k d : ℕ) (p : y ≡ y)
-  → loopPower k (loopPower d p) ≡ loopPower (k · d) p
-loopPowerMul zero d p = refl
-loopPowerMul (suc k) d p =
-  cong (loopPower d p ∙_) (loopPowerMul k d p) ∙ sym (loopPowerAdd d (k · d) p)
 
 extendBottom : (n q k : ℕ) (bottom : S₊ 2 → CP n) (s : S₊ 2 → S₊ 2)
   → power n q ∘ bottom ≡ bottom ∘ s

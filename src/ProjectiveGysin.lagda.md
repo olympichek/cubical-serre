@@ -7,7 +7,6 @@ Let $e\in H^2(\mathbb{CP}^{m+1};R)$ be the Euler class of the tautological circl
 module ProjectiveGysin where
 
 open import Cubical.Foundations.Prelude
-open import Cubical.Foundations.Function using (_∘_)
 open import Cubical.Foundations.Equiv
 open import Cubical.Foundations.HLevels
 open import Cubical.Foundations.Isomorphism
@@ -27,14 +26,13 @@ open import Cubical.Cohomology.EilenbergMacLane.Gysin
   using (module Gysin; module Thom; module genThom)
 open import Cubical.Cohomology.EilenbergMacLane.Groups.Sn using (Hⁿ[Sᵐ,G]Full)
 open import Cubical.HITs.S1 using (base)
-open import Cubical.HITs.Sn using (S₊; ptSn; sphereConnected)
+open import Cubical.HITs.Sn using (S₊; sphereConnected)
 open import Cubical.HITs.Susp using (Susp∙)
 import Cubical.HITs.Join as Join
 import Cubical.HITs.PropositionalTruncation as PT
 import Cubical.HITs.SetTruncation as ST
 import Cubical.HITs.Truncation as Tr
 open import Cubical.Homotopy.Connected
-open import Cubical.Relation.Nullary using (¬_)
 open import Cubical.ZCohomology.Properties using (isConnectedKn)
 open import Projective
 

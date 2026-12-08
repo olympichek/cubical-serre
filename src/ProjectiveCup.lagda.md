@@ -26,16 +26,9 @@ open import Cubical.Relation.Nullary using (¬_)
 open import Projective using (CP; origin)
 open import ProjectiveGysin using (CP-connected)
 open import CupPower using (cupPower; cupDegree)
+open import Doubling using (double-mono)
 
 open PlusBis
-
-private
-  double-mono : (i j : ℕ) → i ≤ j → doubleℕ i ≤ doubleℕ j
-  double-mono zero j le = zero-≤
-  double-mono (suc i) zero le = ⊥.rec (¬-<-zero le)
-  double-mono (suc i) (suc j) le = suc-≤-suc (suc-≤-suc
-    (double-mono i j (pred-≤-pred le)))
-
 ```
 
 Write $B=\mathbb{CP}^{m+1}$ and $H^d=H^d(B;F)$. Since $B$ is connected, every element of $H^0$ is represented by a constant map. We write `scalar` for the map assigning to $a\in F$ its constant class. Reindexing a cohomology group along an equality of degrees preserves its zero class in both directions.

@@ -7,19 +7,16 @@ Let $a=2j+2$ and consider $S^{a+1}$, the suspension of $S^a$. A cocycle $u:S^a\t
 module OddSphere where
 
 open import Cubical.Foundations.Prelude
-open import Cubical.Foundations.Function using (_∘_)
 open import Cubical.Foundations.GroupoidLaws
-open import Cubical.Foundations.Isomorphism using (Iso; isoFunInjective)
-open import Cubical.Foundations.Equiv using (equivToIso)
+open import Cubical.Foundations.Isomorphism using (Iso)
 open import Cubical.Algebra.AbGroup.Base using (AbGroup)
 open import Cubical.Algebra.CommRing.Base
 open import Cubical.Algebra.Field.Base using (FieldStr)
 open import Cubical.Algebra.Group.Morphisms using (IsGroupHom)
 open import Cubical.Algebra.Ring using (module RingTheory)
 open import Cubical.Data.Nat
-  using (ℕ; zero; suc; _+_; _·_; doubleℕ; +-suc; isEvenT; module PlusBis)
+  using (ℕ; suc; _+_; _·_; doubleℕ; +-suc; isEvenT; module PlusBis)
 open import Cubical.Data.Sigma using (_×_; _,_; fst; snd)
-open import Cubical.Data.Unit using (tt)
 open import Cubical.HITs.SetTruncation using (∣_∣₂)
 open import Cubical.HITs.Sn.Base using (S₊; S₊∙; ptSn)
 open import Cubical.HITs.Susp.Base using (Susp; north; south; merid; suspFun↑)
@@ -28,7 +25,7 @@ open import Cubical.Homotopy.EilenbergMacLane.Base using (EM; 0ₖ)
 open import Cubical.Homotopy.EilenbergMacLane.GroupStructure
 open import Cubical.Homotopy.EilenbergMacLane.Properties
   using (EM→ΩEM+1; ΩEM+1→EM; Iso-EM-ΩEM+1; EM→ΩEM+1-0ₖ; ΩEM+1→EM-refl; ΩEM+1→EM-hom)
-open import Cubical.Cohomology.EilenbergMacLane.Base using (coHom; coHomFun; 0ₕ; _+ₕ_)
+open import Cubical.Cohomology.EilenbergMacLane.Base using (coHom; coHomFun; 0ₕ)
 open import Cubical.Cohomology.EilenbergMacLane.CupProduct
 open import Cubical.Cohomology.EilenbergMacLane.Groups.Sn
   using (Hⁿ[Sⁿ,G]≅G; isContr-Hᵐ⁺ⁿ[Sⁿ,G]; gen-HⁿSⁿ-raw; gen-HⁿSⁿ-raw↦1)
@@ -36,16 +33,12 @@ open import Cubical.Relation.Nullary using (¬_)
 open import CupPower using (cup-natural)
 open import GradedPower using (gradedPower; gradedPower-natural; graded-translation)
 open import LoopCup using (path-fibration-glue)
+open import Doubling using (even-double)
 open import LoopClass using (LoopClass)
 open import Primes using (IsPrime)
 open import Residues using (residueRing; residueField; residue-characteristic)
 
 open PlusBis
-
-private
-  evenDouble : (j : ℕ) → isEvenT (doubleℕ j)
-  evenDouble zero = tt
-  evenDouble (suc j) = evenDouble j
 ```
 
 ## The class and its meridian formula
@@ -137,7 +130,7 @@ oddLoopClass : (j n : ℕ) → IsPrime (suc n) → LoopClass (suc (doubleℕ j))
 oddLoopClass j n prime =
     loop-cocycle {G = G} a' u
   , loop-cocycle-refl {G = G} a' u
-  , loop-power-zero R a' (evenDouble (suc j)) u n (residue-characteristic n)
+  , loop-power-zero R a' (even-double (suc j)) u n (residue-characteristic n)
   , toSusp (S₊∙ a)
   , λ trivial → generator-nonzero
       (sym (cong ∣_∣₂ (funExt (loop-cocycle-meridian {G = G} a' u based))) ∙ trivial)

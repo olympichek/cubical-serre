@@ -11,15 +11,14 @@ open import Cubical.Foundations.Function using (_∘_)
 open import Cubical.Foundations.Isomorphism using (Iso)
 open import Cubical.Foundations.Transport using (subst⁻Subst; substSubst⁻)
 open import Cubical.Algebra.AbGroup.Base using (AbGroup)
-open import Cubical.Algebra.CommRing.Base using (CommRing→Ring; CommRing→AbGroup)
+open import Cubical.Algebra.CommRing.Base using (CommRing→AbGroup)
 open import Cubical.Data.Empty using (isProp⊥)
 open import Cubical.Data.Fin using (fzero)
 open import Cubical.Data.Nat
-  using (ℕ; zero; suc; _+_; _·_; doubleℕ; +-suc; snotz; isEvenT; module PlusBis)
+  using (ℕ; suc; _+_; _·_; doubleℕ; +-suc; snotz; isEvenT; module PlusBis)
 open import Cubical.Data.Nat.Mod using (<→mod≡id)
 open import Cubical.Data.Nat.Order using (_<_)
-open import Cubical.Data.Sigma using (_×_; _,_; fst; snd)
-open import Cubical.Data.Unit using (tt)
+open import Cubical.Data.Sigma using (_,_; fst)
 open import Cubical.HITs.Pushout.Base using (inr)
 import Cubical.HITs.PropositionalTruncation as PT
 open import Cubical.HITs.SetTruncation using (∣_∣₂; PathIdTrunc₀Iso)
@@ -33,6 +32,7 @@ open import Cubical.Cohomology.EilenbergMacLane.CupProduct
 open import Cubical.Cohomology.EilenbergMacLane.Groups.Sn using (isContr-Hᵐ⁺ⁿ[Sⁿ,G])
 open import Cubical.Relation.Nullary using (¬_)
 open import GradedPower using (gradedPower; gradedPower-cast)
+open import Doubling using (double-path; even-double)
 open import LoopClass using (LoopClass)
 open import Residues using (residueRing; reduce; reduce-add; residue-characteristic)
 open import Samelson using (module Commutator)
@@ -43,18 +43,10 @@ open PlusBis
 
 ## Degree bookkeeping
 
-The twisted class has degree $a+a$ in the library's indexing of cup products, while the general argument indexes the class by $2a$ computed with `doubleℕ`. The two agree by an induction, and doubles are even. Transporting a cocycle along such an equality of degrees transports its cohomology class.
+The twisted class has degree $a+a$ in the library's indexing of cup products, while the general argument indexes the class by $2a$ computed with `doubleℕ`. The two agree, and doubles are even. [Doubling](Doubling.lagda.md) Transporting a cocycle along such an equality of degrees transports its cohomology class.
 
 ```agda
 private
-  double-path : (m : ℕ) → m + m ≡ doubleℕ m
-  double-path zero = refl
-  double-path (suc m) = cong suc (+-suc m m) ∙ cong (λ k → suc (suc k)) (double-path m)
-
-  even-double : (m : ℕ) → isEvenT (doubleℕ m)
-  even-double zero = tt
-  even-double (suc m) = even-double m
-
   even-sum : (m : ℕ) → isEvenT (m + m)
   even-sum m = subst isEvenT (sym (double-path m)) (even-double m)
 

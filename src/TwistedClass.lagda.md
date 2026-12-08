@@ -12,12 +12,12 @@ open import Cubical.Foundations.Isomorphism using (iso; isoToEquiv)
 open import Cubical.Foundations.Univalence using (ua; uaβ)
 open import Cubical.Foundations.Transport using (substComposite)
 open import Cubical.Data.Nat
-  using (ℕ; zero; suc; discreteℕ; isEvenT; isOddT; module PlusBis)
+  using (ℕ; suc; discreteℕ; isEvenT; isOddT; module PlusBis)
   renaming (_+_ to _+ℕ_; _·_ to _·ℕ_)
 open import Cubical.Data.Sigma using (_×_; _,_; fst; snd)
 open import Cubical.Algebra.AbGroup.Base using (AbGroup)
 open import Cubical.Algebra.CommRing.Base
-  using (CommRing; CommRingStr; CommRing→Ring; CommRing→AbGroup)
+  using (CommRing; CommRing→Ring; CommRing→AbGroup)
 open import Cubical.Algebra.Ring using (Ring; RingStr; module RingTheory)
 open import Cubical.Algebra.DirectSum.DirectSumHIT.Base using (base; base-neutral)
 open import Cubical.Algebra.DirectSum.DirectSumHIT.Properties

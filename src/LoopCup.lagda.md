@@ -104,10 +104,6 @@ module _ {G : AbGroup ℓ-zero} (u : S₊ 2 → EM G 2) where
   loop-cocycle-∙ q r = cong (ΩEM+1→EM {G = G} 2) (cong-∙ suspend-cocycle q r)
                      ∙ ΩEM+1→EM-hom {G = G} 2 (cong suspend-cocycle q) (cong suspend-cocycle r)
 
-  loop-cocycle-sym : (q : Path (S₊ 3) north north)
-    → loop-cocycle (sym q) ≡ -[ 2 ]ₖ loop-cocycle q
-  loop-cocycle-sym q = ΩEM+1→EM-sym {G = G} 2 (cong suspend-cocycle q)
-
   loop-cocycle-refl : loop-cocycle refl ≡ 0ₖ {G = G} 2
   loop-cocycle-refl = ΩEM+1→EM-refl {G = G} 2
 

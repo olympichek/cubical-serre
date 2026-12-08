@@ -10,10 +10,10 @@ open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.HLevels
 open import Cubical.Foundations.Transport
 open import Cubical.Data.Nat
-  using (ℕ; zero; suc; _+_; _·_; +-comm; discreteℕ; isEvenT; module PlusBis)
+  using (ℕ; zero; suc; _·_; +-comm; discreteℕ; isEvenT; module PlusBis)
 open import Cubical.Data.Sum using (inl)
 open import Cubical.Algebra.CommRing.Base using (CommRing; CommRing→Ring; CommRing→AbGroup)
-open import Cubical.Algebra.Ring using (Ring; RingStr; module RingTheory)
+open import Cubical.Algebra.Ring using (RingStr; module RingTheory)
 open import Cubical.Algebra.DirectSum.DirectSumHIT.Base
   using (base; base-neutral; base-add)
 open import Cubical.Algebra.DirectSum.DirectSumHIT.Properties

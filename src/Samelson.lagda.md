@@ -22,7 +22,7 @@ open import Cubical.HITs.Pushout.Base using (inl; inr; push)
 open import Cubical.HITs.SetTruncation using (∣_∣₂)
 open import Cubical.HITs.SmashProduct.Base using (_⋀_)
 open import Cubical.HITs.Sn.Base using (S₊; S₊∙; ptSn)
-open import Cubical.HITs.Susp.Base using (Susp; north; south; merid)
+open import Cubical.HITs.Susp.Base using (Susp; north; merid)
 open import Cubical.Homotopy.EilenbergMacLane.Base using (EM; EM∙; 0ₖ)
 open import Cubical.Homotopy.EilenbergMacLane.GroupStructure
 open import Cubical.Homotopy.EilenbergMacLane.Properties using (isHomogeneousEM)

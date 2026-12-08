@@ -18,7 +18,7 @@ open import Cubical.HITs.Pushout as PO using (Pushout; pushoutIso; PushoutSuspIs
 open import Cubical.HITs.S1 using (S¹; base; loop; intLoop; isGroupoidS¹)
 open import Cubical.HITs.Sn.Base using (S₊)
 open import Cubical.HITs.Sn.Multiplication using (IsoSphereJoin)
-open import Cubical.HITs.Susp.Base using (Susp; north; south; merid; suspFun)
+open import Cubical.HITs.Susp.Base using (north; south; merid; suspFun)
 open import Cubical.HITs.Join as Join using (join; join→; Iso→joinIso)
 open import Cubical.HITs.Truncation as Tr using (truncIdempotentIso)
 open import Cubical.ZCohomology.Base using (coHomK; coHom-pt)
@@ -73,7 +73,7 @@ extend n f c h (b , Join.push p u i) =
 
 ## Power maps
 
-The circle map of degree $q$ winds the generating loop $q$ times. Its suspension acts on $S^2$ and hence on the 2-truncation $K(\mathbb Z,2)$. Applying this map to paths gives a map on the initial fibre, and applying it to every join factor gives `fiberPower`. The resulting total-space map preserves the base point of $K(\mathbb Z,2)$ in the first coordinate, so its square with `attach` commutes by reflexivity.
+The circle map of degree $q$ winds the generating loop $q$ times. Its suspension acts on $S^2$ and hence on the 2-truncation $K(\mathbb Z,2)$. Applying this map to paths gives a map on the initial fibre, and applying it to every join factor gives `fiberPower`.
 
 ```agda
 circlePower : ℕ → S¹ → S¹
@@ -89,10 +89,6 @@ fiberPower (suc n) q = join→ (cong (power∞ q)) (fiberPower n q)
 
 power : (n q : ℕ) → CP n → CP n
 power n q (b , u) = power∞ q b , fiberPower n q u
-
-attachPower : (n q : ℕ) (u : HopfFiber n)
-            → power n q (attach n u) ≡ attach n (fiberPower n q u)
-attachPower n q u = refl
 ```
 
 To identify the action on the first fibre under `circleIso`, use the inverse isomorphism. It represents $x\in S^1$ by the loop that follows the meridian at $x$ and returns along the base meridian. The suspended power map sends these meridians to the meridians at $x^q$ and the base point. Applying `circleIso` gives the required equality on the circle.
