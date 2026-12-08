@@ -1,8 +1,8 @@
 # Cubical Serre
 
-This library proves Serre’s nonvanishing theorem for spheres in Cubical Agda. For every sphere $S^N$ with ${N\ge2}$ and every prime $p$, odd if $N$ is even, one of finitely many explicit groups $\pi_k(S^N)$ with ${k\ge2p}$ contains a nonidentity class, and the proof computes which. Consequently the homotopy groups of $S^N$ do not vanish above any bound, $S^N$ has no finite h-level, and $\pi_{2p}(S^2)$ is nontrivial for every prime $p$. [Documentation](https://olympichek.github.io/cubical-serre/)
+This library proves Serre’s nonvanishing theorem for spheres in Cubical Agda. For every sphere $S^N$ with ${N\ge2}$ and every prime $p$, odd if $N$ is even, one of finitely many explicit groups $\pi_k(S^N)$ with ${k\ge2p}$ contains a nonidentity class, and the proof computes which. Consequently the homotopy groups of $S^N$ do not vanish above any bound, and $S^N$ has no finite h-level. [Documentation](https://olympichek.github.io/cubical-serre/)
 
-## Nonvanishing in degrees determined by a prime
+## Nonvanishing for Sᴺ
 
 [`oddSphereNonvanishing`](https://olympichek.github.io/cubical-serre/Serre.html#oddSphereNonvanishing) and [`evenSphereNonvanishing`](https://olympichek.github.io/cubical-serre/Serre.html#evenSphereNonvanishing) prove the following. Let ${j=i}$ for the odd sphere $S^{2i+3}$, and ${j=2i}$ for the even sphere $S^{2i+2}$, where $p$ must be odd. Then for some ${r\le(p-1)j}$ the group $\pi_{2(p+j+r)}(S^N)$ contains a nonidentity class. The index $r$ is computed; only the class is propositionally truncated.
 
@@ -11,17 +11,11 @@ This library proves Serre’s nonvanishing theorem for spheres in Cubical Agda. 
 3. On $\mathbb{CP}^{p(j+1)}$ the class would pull back to a nonzero class, whose *p*th cup power is nonzero. This contradicts ${b^p=0}$, so the candidate groups are not all trivial. [Projective stages from a loop class](src/Spheres.lagda.md)
 4. By the Serre finiteness theorem in the Cubical library, each $\pi_k(S^N)$ is finitely presented, so it is either trivial or contains a nonidentity class. A search through the candidates finds a nontrivial group. [Finitely presented groups](src/GroupDichotomy.lagda.md) · [Homotopy groups of spheres](src/SphereGroups.lagda.md) · [Finite search](src/FiniteSearch.lagda.md)
 
-## Nonvanishing above every bound
-
 [`sphereNonvanishing`](https://olympichek.github.io/cubical-serre/Serre.html#sphereNonvanishing) proves for every ${N\ge2}$ and every bound $B$ that there is a degree ${k>B}$ with a nonidentity class in $\pi_k(S^N)$. Choose an odd prime ${p>B}$; every candidate degree is at least $2p$.
 
 ## Sᴺ has no finite h-level
 
 [`Sⁿ-not-truncated`](https://olympichek.github.io/cubical-serre/Serre.html#Sⁿ-not-truncated) follows from `sphereNonvanishing`. If $S^N$ had h-level $h$, then $\pi_k(S^N)$ would be trivial for every ${k\ge h}$.
-
-## Nonvanishing in degree 2p for S²
-
-[`primeNonvanishing`](https://olympichek.github.io/cubical-serre/Serre.html#primeNonvanishing) proves that $\pi_{2p}(S^2)$ contains a nonidentity class for every prime $p$. For $S^3$ we have ${j=0}$, so the only candidate degree is $2p$. The Hopf fibration carries the class from $\pi_{2p}(S^3)$ to $\pi_{2p}(S^2)$. [The Hopf fibration](src/Hopf.lagda.md)
 
 ## Typechecking and documentation
 
