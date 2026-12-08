@@ -1,6 +1,6 @@
 # Maps from projective spaces detected on a higher cell
 
-Let $Y$ be a pointed type whose loops are all merely constant, and write $L=\Omega Y$. Fix $j\ge0$ and put $D=2j+2$. A map $f:S^D\to L$ gives a map on $\mathbb{CP}^{j+1}$ by collapsing $\mathbb{CP}^j$. We extend it over the higher cells, keeping track of the map $f$ through which its restriction to $\mathbb{CP}^{j+1}$ factors. This replaces the bottom sphere of the [degree-two argument](Stages.lagda.md) by the top cell of $\mathbb{CP}^{j+1}$.
+Let $Y$ be a pointed type whose loops are all merely constant, and write $L=\Omega Y$. Fix $j\ge0$ and put $D=2j+2$. A map $f:S^D\to L$ gives a map on $\mathbb{CP}^{j+1}$ by collapsing $\mathbb{CP}^j$. We extend it over the higher cells, keeping track of the map $f$ through which its restriction to $\mathbb{CP}^{j+1}$ factors. For $j=0$ the top cell is the bottom sphere $\mathbb{CP}^1\simeq S^2$.
 
 ```agda
 module Tower where
@@ -19,7 +19,7 @@ open import Cubical.Data.Int using (pos)
 open import Cubical.Data.Nat
   using (ℕ; zero; suc; _+_; _·_; _^_; doubleℕ; ·-assoc; ·-distribʳ; +-zero)
 open import Cubical.Data.Nat.Order
-  using (_<_; _≤_; L≤^suc; splitℕ-<; suc-≤-suc; zero-<suc)
+  using (_<_; _≤_; L≤^suc; splitℕ-<; suc-≤-suc; zero-<suc; ≤-refl; ≤-suc; ≤-trans)
 open import Cubical.Data.Sigma using (Σ-syntax; _×_)
 open import Cubical.Data.Sum using (inl; inr)
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁; ∣_∣₁)
@@ -90,7 +90,7 @@ module _ (j : ℕ) where
 
 ## The stages
 
-Fix a prime $p=n+1$ and a value function on maps $S^D\to L$ that multiplies by $k$ under the pointwise $k$-fold power. A stage over $\mathbb{CP}^{j+1+m}$ consists of a map $g$ into $L$ and a map $f:S^D\to L$ of nonzero value such that $g$ restricted to $\mathbb{CP}^{j+1}$ is $f$ after the collapse. The degree of $\psi_q$ on each attaching sphere enters as the hypothesis `topDegree`, so that Agda does not unfold the definition of degree. The hypothesis `constant` says that above the range $m+2<p$ every map from the attaching sphere to $L$ is merely constant. It will come from the vanishing of homotopy groups of $Y$.
+Fix a prime $p=n+1$ and a value function on maps $S^D\to L$ that multiplies by $k$ under the pointwise $k$-fold power. A stage over $\mathbb{CP}^{j+1+m}$ consists of a map $g$ into $L$ and a map $f:S^D\to L$ of nonzero value such that $g$ restricted to $\mathbb{CP}^{j+1}$ is $f$ after the collapse. The degree of $\psi_q$ on each attaching sphere enters as the hypothesis `topDegree`, so that Agda does not unfold the definition of degree.
 
 ```agda
 module Stages {ℓ} (Y : Pointed ℓ) (connected : (p : typ (Ω Y)) → ∥ p ≡ refl ∥₁)
@@ -99,8 +99,6 @@ module Stages {ℓ} (Y : Pointed ℓ) (connected : (p : typ (Ω Y)) → ∥ p �
   (value : (S₊ (doubleℕ (suc j)) → typ (Ω Y)) → Fin (suc n))
   (valuePower : (k : ℕ) (f : S₊ (doubleℕ (suc j)) → typ (Ω Y))
               → value (loopPower k ∘ f) ≡ reduce n k ·ₘ value f)
-  (constant : (m : ℕ) → suc n ≤ suc (suc m) → (φ : HopfFiber (height j m) → typ (Ω Y))
-            → ∥ Σ[ c ∈ typ (Ω Y) ] ((u : HopfFiber (height j m)) → c ≡ φ u) ∥₁)
   where
   private
     L = typ (Ω Y)
@@ -200,22 +198,34 @@ Let $x$ be a point of $\mathbb{CP}^{j+1}$ and $c$ its image under the collapse. 
 
 ### Cells above the prime
 
-When $p\le m+2$ the attaching map composed with $g$ is merely constant by hypothesis. The [cell extension principle](Projective.lagda.md) then extends $g$ itself. The new map restricts to $g$ on the old stage by computation, so the same $f$ serves.
+When $p\le m+2$ we instead assume that the attaching map composed with $g$ is constant. The [cell extension principle](Projective.lagda.md) then extends $g$ itself. The new map restricts to $g$ on the old stage by computation, so the same $f$ serves.
 
 ```agda
-    free : (m : ℕ) → suc n ≤ suc (suc m) → Stage m → ∥ Stage (suc m) ∥₁
-    free m above (g , f , restrict , detected) = PT.map
-      (λ filler → extend (height j m) g (fst filler) (snd filler) , f , restrict , detected)
-      (constant m above (g ∘ attach (height j m)))
+  extendStage : (m : ℕ) (s : Stage m) (c : L)
+    → ((u : HopfFiber (height j m)) → c ≡ fst s (attach (height j m) u)) → Stage (suc m)
+  extendStage m (g , f , restrict , detected) c filler =
+    extend (height j m) g c filler , f , restrict , detected
 ```
 
-Starting from a map $f_0$ of nonzero value, the first stage is $f_0$ after the collapse. Each further stage uses one of the two steps, according to whether $m+2<p$. The result is a propositional truncation since each step uses a merely existing homotopy.
+Starting from a map $f_0$ of nonzero value, the first stage is $f_0$ after the collapse. The stages below the prime need nothing more. To pass the prime we assume that every map from a higher attaching sphere to $L$ is merely constant, and each further stage then uses one of the two steps, according to whether $m+2<p$. The results are propositional truncations since each step uses a merely existing homotopy.
 
 ```agda
   module _ (f₀ : S₊ D → L) (detected : ¬ (value f₀ ≡ fzero)) where
-    stage : (m : ℕ) → ∥ Stage m ∥₁
-    stage zero = ∣ f₀ ∘ collapse j , f₀ , refl , detected ∣₁
-    stage (suc m) with splitℕ-< (suc (suc m)) (suc n)
-    ... | inl below = PT.rec PT.squash₁ (Below.step m below) (stage m)
-    ... | inr above = PT.rec PT.squash₁ (free m above) (stage m)
+    private
+      initial : Stage zero
+      initial = f₀ ∘ collapse j , f₀ , refl , detected
+
+    stageBelow : (m : ℕ) → suc m < suc n → ∥ Stage m ∥₁
+    stageBelow zero _ = ∣ initial ∣₁
+    stageBelow (suc m) below =
+      PT.rec PT.squash₁ (Below.step m below) (stageBelow m (≤-trans (≤-suc ≤-refl) below))
+
+    module _ (constant : (m : ℕ) → suc n ≤ suc (suc m) → (φ : HopfFiber (height j m) → L)
+                       → ∥ Σ[ c ∈ L ] ((u : HopfFiber (height j m)) → c ≡ φ u) ∥₁) where
+      stage : (m : ℕ) → ∥ Stage m ∥₁
+      stage zero = ∣ initial ∣₁
+      stage (suc m) with splitℕ-< (suc (suc m)) (suc n)
+      ... | inl below = PT.rec PT.squash₁ (Below.step m below) (stage m)
+      ... | inr above = PT.rec PT.squash₁ (λ s → PT.map (λ (c , filler) → extendStage m s c filler)
+                          (constant m above (fst s ∘ attach (height j m)))) (stage m)
 ```
