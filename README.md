@@ -2,7 +2,7 @@
 
 This library proves Serre’s nonvanishing theorem for spheres in Cubical Agda. For every sphere $S^N$ with ${N\ge2}$ and every prime $p$, odd if $N$ is even, one of finitely many explicit groups $\pi_k(S^N)$ with ${k\ge2p}$ contains a nonidentity class, and the proof computes which. Consequently the homotopy groups of $S^N$ do not vanish above any bound, and $S^N$ has no finite h-level. [Documentation](https://olympichek.github.io/cubical-serre/)
 
-## Nonvanishing for Sᴺ
+## How the proof works
 
 [`oddSphereNonvanishing`](https://olympichek.github.io/cubical-serre/Serre.html#oddSphereNonvanishing) and [`evenSphereNonvanishing`](https://olympichek.github.io/cubical-serre/Serre.html#evenSphereNonvanishing) prove the following. Let ${j=i}$ for the odd sphere $S^{2i+3}$, and ${j=2i}$ for the even sphere $S^{2i+2}$, where $p$ must be odd. Then for some ${r\le(p-1)j}$ the group $\pi_{2(p+j+r)}(S^N)$ contains a nonidentity class. The index $r$ is computed; only the class is propositionally truncated.
 
