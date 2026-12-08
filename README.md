@@ -13,8 +13,6 @@ This library proves Serre’s nonvanishing theorem for spheres in Cubical Agda. 
 
 [`sphereNonvanishing`](https://olympichek.github.io/cubical-serre/Serre.html#sphereNonvanishing) proves for every ${N\ge2}$ and every bound $B$ that there is a degree ${k>B}$ with a nonidentity class in $\pi_k(S^N)$. Choose an odd prime ${p>B}$; every candidate degree is at least $2p$.
 
-## Sᴺ has no finite h-level
-
 [`Sⁿ-not-truncated`](https://olympichek.github.io/cubical-serre/Serre.html#Sⁿ-not-truncated) follows from `sphereNonvanishing`. If $S^N$ had h-level $h$, then $\pi_k(S^N)$ would be trivial for every ${k\ge h}$.
 
 ## Typechecking and documentation
