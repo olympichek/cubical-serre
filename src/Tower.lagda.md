@@ -207,18 +207,13 @@ When $p\le m+2$ we instead assume that the attaching map composed with $g$ is co
     extend (height j m) g c filler , f , restrict , detected
 ```
 
-Starting from a map $f_0$ of nonzero value, the first stage is $f_0$ after the collapse. The stages below the prime need nothing more. To reach the stage of index $M$ past the prime, we assume that every map to $L$ from an attaching sphere of a lower stage $m<M$ with $p\le m+2$ is merely constant. Each further stage then uses one of the two steps, according to whether $m+2<p$. Only attaching spheres below the target stage enter, which bounds the homotopy groups that the hypothesis concerns. The results are propositional truncations since each step uses a merely existing homotopy.
+Starting from a map $f_0$ of nonzero value, the first stage is $f_0$ after the collapse. To reach the stage of index $M$, we assume that every map to $L$ from an attaching sphere of a lower stage $m<M$ with $p\le m+2$ is merely constant. Each further stage then uses one of the two steps, according to whether $m+2<p$. Only attaching spheres below the target stage enter, which bounds the homotopy groups that the hypothesis concerns. The results are propositional truncations since each step uses a merely existing homotopy.
 
 ```agda
   module _ (f₀ : S₊ D → L) (detected : ¬ (value f₀ ≡ fzero)) where
     private
       initial : Stage zero
       initial = f₀ ∘ collapse j , f₀ , refl , detected
-
-    stageBelow : (m : ℕ) → suc m < suc n → ∥ Stage m ∥₁
-    stageBelow zero _ = ∣ initial ∣₁
-    stageBelow (suc m) below =
-      PT.rec PT.squash₁ (Below.step m below) (stageBelow m (≤-trans (≤-suc ≤-refl) below))
 
     stage : (M : ℕ)
       → ((m : ℕ) → m < M → suc n ≤ suc (suc m) → (φ : HopfFiber (height j m) → L)

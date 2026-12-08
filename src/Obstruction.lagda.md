@@ -1,6 +1,6 @@
 # The homotopy class of an attaching map
 
-Let $Y$ be a pointed type. A map $b:S^{2n+1}\to\Omega Y$ represents an element of $\pi_{2n+2}(Y)$, and that element is the identity only if $b$ is merely constant. Suppose $g : \mathbb{CP}^n \to \Omega Y$ admits no extension to $\mathbb{CP}^{n+1}$. The latter space is obtained by attaching a $(2n+2)$-cell. Composing its attaching map $S^{2n+1} \to \mathbb{CP}^n$ with $g$ therefore gives a nonidentity element of $\pi_{2n+2}(Y)$. [The projective cell attachment](Projective.lagda.md)
+Let $Y$ be a pointed type. A map $b:S^{2n+1}\to\Omega Y$ represents an element of $\pi_{2n+2}(Y)$, and that element is the identity only if $b$ is merely constant. For a map $g:\mathbb{CP}^n\to\Omega Y$ we apply this to $g$ composed with the attaching map $S^{2n+1}\to\mathbb{CP}^n$ of the next cell. If its class is trivial, $g$ extends over that cell. [The projective cell attachment](Projective.lagda.md)
 
 ```agda
 module Obstruction where
@@ -8,11 +8,9 @@ module Obstruction where
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.GroupoidLaws
 open import Cubical.Foundations.Isomorphism
-open import Cubical.Foundations.Function using (_∘_)
 open import Cubical.Foundations.Pointed using (Pointed; typ; _→∙_)
 open import Cubical.Algebra.Group.Morphisms using (IsGroupHom)
 open import Cubical.Algebra.Group.MorphismProperties using (compGroupIso)
-open import Cubical.Data.Empty as ⊥ using (⊥; isProp⊥)
 open import Cubical.Data.Nat using (ℕ; suc; doubleℕ)
 open import Cubical.Data.Sigma using (Σ-syntax)
 open import Cubical.HITs.Sn.Base using (S₊; S₊∙; ptSn)
@@ -20,8 +18,7 @@ open import Cubical.HITs.SetTruncation using (∣_∣₂; PathIdTrunc₀Iso)
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁)
 open import Cubical.Homotopy.Loopspace using (Ω)
 open import Cubical.Homotopy.Group.Base using (π; 1π; π'Gr≅πGr; GrIso-πΩ-π)
-open import Cubical.Relation.Nullary using (¬_)
-open import Projective using (CP; HopfFiber; sphereFiberIso; attach; include; extend)
+open import Projective using (HopfFiber; sphereFiberIso)
 
 ```
 
@@ -67,17 +64,4 @@ Suppose the class is the identity. The group isomorphism reflects equality and p
       ∙ cong (boundary (Iso.fun sphere u) ∙_) (lCancel c)
       ∙ sym (rUnit _)
       ∙ cong b (Iso.ret sphere u)
-```
-
-For the attaching map, a constant composite with $g$ is exactly the filler that `extend` requires. The resulting map agrees with $g$ on the old stage by computation. So if $g$ has no extension, the class of the attaching map is not the identity.
-
-```agda
-attaching-class : ∀ {ℓ} (Y : Pointed ℓ) (n : ℕ) (g : CP n → typ (Ω Y))
-  → ((h : CP (suc n) → typ (Ω Y)) → ((x : CP n) → h (include n x) ≡ g x) → ⊥)
-  → Σ[ x ∈ π (suc (suc (doubleℕ n))) Y ] ¬ (x ≡ 1π (suc (suc (doubleℕ n))) {A = Y})
-attaching-class Y n g obstruction = sphereClass Y n b , λ trivial →
-  PT.rec isProp⊥ (λ (c , filler) → obstruction (extend n g c filler) (λ _ → refl))
-    (sphereClass-trivial Y n b trivial)
-  where
-  b = g ∘ attach n
 ```
